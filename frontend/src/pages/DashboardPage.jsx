@@ -204,6 +204,68 @@ export function DashboardPage() {
         </div>
       ) : null}
 
+      {/* Market Cap Sector Breakdown */}
+      {overview && overview.totalMarketCap > 0 && (
+        <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-5">
+          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-heading text-base font-bold text-white">
+                Market Cap Sector Breakdown
+              </h2>
+              <p className="text-xs text-slate-400">
+                Live CoinMarketCap structural share across Bitcoin, Ethereum, DeFi, and Stablecoins
+              </p>
+            </div>
+            <span className="font-financial text-xs text-[#06B6D4]">
+              Derivatives 24h Vol: {formatCompactUsd(overview.derivativesVolume24h)}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: 'Bitcoin Dominance',
+                pct: overview.btcDominance ?? 0,
+                color: 'bg-[#2563EB]',
+              },
+              {
+                label: 'Ethereum Dominance',
+                pct: overview.ethDominance ?? 0,
+                color: 'bg-[#06B6D4]',
+              },
+              {
+                label: 'Stablecoin Share',
+                pct: overview.stablecoinMarketCap
+                  ? (overview.stablecoinMarketCap / overview.totalMarketCap) * 100
+                  : 0,
+                color: 'bg-emerald-500',
+              },
+              {
+                label: 'DeFi Sector Share',
+                pct: overview.defiMarketCap
+                  ? (overview.defiMarketCap / overview.totalMarketCap) * 100
+                  : 0,
+                color: 'bg-amber-500',
+              },
+            ].map((sector) => (
+              <div key={sector.label} className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-300">{sector.label}</span>
+                  <span className="font-financial font-bold text-white">
+                    {sector.pct.toFixed(2)}%
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className={`h-full rounded-full ${sector.color}`}
+                    style={{ width: `${Math.min(100, Math.max(2, sector.pct))}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-4 flex items-center justify-between">
@@ -299,6 +361,68 @@ export function DashboardPage() {
         </div>
       </div>
 
+      {/* Market Cap Sector Breakdown */}
+      {overview && overview.totalMarketCap > 0 && (
+        <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-5">
+          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-heading text-base font-bold text-white">
+                Market Cap Sector Breakdown
+              </h2>
+              <p className="text-xs text-slate-400">
+                Live CoinMarketCap structural share across Bitcoin, Ethereum, DeFi, and Stablecoins
+              </p>
+            </div>
+            <span className="font-financial text-xs text-[#06B6D4]">
+              Derivatives 24h Vol: {formatCompactUsd(overview.derivativesVolume24h)}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: 'Bitcoin Dominance',
+                pct: overview.btcDominance ?? 0,
+                color: 'bg-[#2563EB]',
+              },
+              {
+                label: 'Ethereum Dominance',
+                pct: overview.ethDominance ?? 0,
+                color: 'bg-[#06B6D4]',
+              },
+              {
+                label: 'Stablecoin Share',
+                pct: overview.stablecoinMarketCap
+                  ? (overview.stablecoinMarketCap / overview.totalMarketCap) * 100
+                  : 0,
+                color: 'bg-emerald-500',
+              },
+              {
+                label: 'DeFi Sector Share',
+                pct: overview.defiMarketCap
+                  ? (overview.defiMarketCap / overview.totalMarketCap) * 100
+                  : 0,
+                color: 'bg-amber-500',
+              },
+            ].map((sector) => (
+              <div key={sector.label} className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-300">{sector.label}</span>
+                  <span className="font-financial font-bold text-white">
+                    {sector.pct.toFixed(2)}%
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className={`h-full rounded-full ${sector.color}`}
+                    style={{ width: `${Math.min(100, Math.max(2, sector.pct))}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-3 flex items-center gap-2">
@@ -354,6 +478,68 @@ export function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Market Cap Sector Breakdown */}
+      {overview && overview.totalMarketCap > 0 && (
+        <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-5">
+          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-heading text-base font-bold text-white">
+                Market Cap Sector Breakdown
+              </h2>
+              <p className="text-xs text-slate-400">
+                Live CoinMarketCap structural share across Bitcoin, Ethereum, DeFi, and Stablecoins
+              </p>
+            </div>
+            <span className="font-financial text-xs text-[#06B6D4]">
+              Derivatives 24h Vol: {formatCompactUsd(overview.derivativesVolume24h)}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: 'Bitcoin Dominance',
+                pct: overview.btcDominance ?? 0,
+                color: 'bg-[#2563EB]',
+              },
+              {
+                label: 'Ethereum Dominance',
+                pct: overview.ethDominance ?? 0,
+                color: 'bg-[#06B6D4]',
+              },
+              {
+                label: 'Stablecoin Share',
+                pct: overview.stablecoinMarketCap
+                  ? (overview.stablecoinMarketCap / overview.totalMarketCap) * 100
+                  : 0,
+                color: 'bg-emerald-500',
+              },
+              {
+                label: 'DeFi Sector Share',
+                pct: overview.defiMarketCap
+                  ? (overview.defiMarketCap / overview.totalMarketCap) * 100
+                  : 0,
+                color: 'bg-amber-500',
+              },
+            ].map((sector) => (
+              <div key={sector.label} className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-300">{sector.label}</span>
+                  <span className="font-financial font-bold text-white">
+                    {sector.pct.toFixed(2)}%
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className={`h-full rounded-full ${sector.color}`}
+                    style={{ width: `${Math.min(100, Math.max(2, sector.pct))}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">

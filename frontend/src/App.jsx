@@ -9,6 +9,7 @@ import { AnalyticsPage } from './pages/AnalyticsPage';
 import { AssetDetailPage } from './pages/AssetDetailPage';
 import { BacktestPage } from './pages/BacktestPage';
 import { CmcDataPage } from './pages/CmcDataPage';
+import { ComparePage } from './pages/ComparePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { EdgeCheckPage } from './pages/EdgeCheckPage';
 import { ExplorerPage } from './pages/ExplorerPage';
@@ -49,6 +50,7 @@ export function App() {
                   <Route path="/strategies" element={<StrategiesPage />} />
                   <Route path="/alerts" element={<AlertsPage />} />
                   <Route path="/dashboard" element={<DashboardPage />} />
+                  <Route path="/compare" element={<ComparePage />} />
                   <Route path="/journal" element={<JournalPage />} />
                   <Route path="/analytics" element={<AnalyticsPage />} />
                   <Route path="/cmc-data" element={<CmcDataPage />} />

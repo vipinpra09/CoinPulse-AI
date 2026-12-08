@@ -451,9 +451,39 @@ export function ExplorerPage() {
               />
             </div>
 
+            {/* Pre-Trade Risk & Liquidation Preview */}
+            <div className="rounded-lg border border-[#1E293B] bg-[#0B1220] p-3 text-xs space-y-1">
+              <div className="flex justify-between">
+                <span className="text-slate-400">Effective Exposure</span>
+                <span className="font-financial font-semibold text-white">
+                  {formatUsd(tradeSize * (tradeSide === 'SPOT' ? 1 : tradeLeverage))}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">Suggested 2% Stop-Loss</span>
+                <span className="font-financial text-amber-400">
+                  {formatUsd(
+                    tradeSide === 'SHORT' ? tradeAsset.price * 1.02 : tradeAsset.price * 0.98
+                  )}
+                </span>
+              </div>
+              {tradeSide !== 'SPOT' && tradeLeverage > 1 && (
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Est. Liquidation Price</span>
+                  <span className="font-financial text-red-400">
+                    {formatUsd(
+                      tradeSide === 'SHORT'
+                        ? tradeAsset.price * (1 + 0.9 / tradeLeverage)
+                        : tradeAsset.price * (1 - 0.9 / tradeLeverage)
+                    )}
+                  </span>
+                </div>
+              )}
+            </div>
+
             <button
               type="submit"
-              className="w-full rounded-lg bg-white py-2.5 text-xs font-bold text-[#09090B] hover:bg-zinc-200"
+              className="w-full rounded-lg bg-[#2563EB] py-2.5 text-xs font-bold text-white hover:bg-blue-600"
             >
               Open Practice {tradeSide} Position
             </button>

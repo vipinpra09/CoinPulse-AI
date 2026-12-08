@@ -8,11 +8,11 @@ export function KpiSkeleton({ count = 4 }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="animate-pulse rounded-xl border border-[#27272A] bg-[#111114] p-5"
+          className="animate-pulse rounded-xl border border-[#1E293B] bg-[#0F172A] p-5"
         >
-          <div className="h-3.5 w-28 rounded bg-zinc-800" />
-          <div className="mt-3 h-7 w-36 rounded bg-zinc-800" />
-          <div className="mt-3 h-3 w-20 rounded bg-zinc-900" />
+          <div className="h-3.5 w-28 rounded bg-slate-800" />
+          <div className="mt-3 h-7 w-36 rounded bg-slate-800" />
+          <div className="mt-3 h-3 w-20 rounded bg-slate-900" />
         </div>
       ))}
     </div>
@@ -21,17 +21,17 @@ export function KpiSkeleton({ count = 4 }) {
 
 export function TableSkeleton({ rows = 8 }) {
   return (
-    <div className="animate-pulse rounded-xl border border-[#27272A] bg-[#111114] p-4">
+    <div className="animate-pulse rounded-xl border border-[#1E293B] bg-[#0F172A] p-4">
       <div className="space-y-3">
         {Array.from({ length: rows }).map((_, i) => (
           <div
             key={i}
-            className="flex items-center justify-between gap-4 border-b border-zinc-800/70 pb-3 last:border-none last:pb-0"
+            className="flex items-center justify-between gap-4 border-b border-slate-800/70 pb-3 last:border-none last:pb-0"
           >
-            <div className="h-4 w-32 rounded bg-zinc-800" />
-            <div className="h-4 w-24 rounded bg-zinc-800" />
-            <div className="h-4 w-20 rounded bg-zinc-900" />
-            <div className="h-4 w-24 rounded bg-zinc-800" />
+            <div className="h-4 w-32 rounded bg-slate-800" />
+            <div className="h-4 w-24 rounded bg-slate-800" />
+            <div className="h-4 w-20 rounded bg-slate-900" />
+            <div className="h-4 w-24 rounded bg-slate-800" />
           </div>
         ))}
       </div>
@@ -65,9 +65,9 @@ export function ErrorBanner({ message, onRetry }) {
 
 export function EmptyState({ title, description, action }) {
   return (
-    <div className="rounded-xl border border-dashed border-[#27272A] bg-[#111114] px-6 py-12 text-center">
-      <p className="font-heading text-base font-bold text-[#FAFAFA]">{title}</p>
-      <p className="mx-auto mt-1 max-w-md text-sm text-[#A1A1AA]">{description}</p>
+    <div className="rounded-xl border border-dashed border-[#1E293B] bg-[#0F172A] px-6 py-12 text-center">
+      <p className="font-heading text-base font-bold text-[#F8FAFC]">{title}</p>
+      <p className="mx-auto mt-1 max-w-md text-sm text-[#94A3B8]">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -79,13 +79,13 @@ export function FreshnessBadge({ meta, lastUpdated }) {
   const sourceLabel = meta?.sourceMode === 'cmc-pro' ? 'CMC Pro API' : 'CMC Public API';
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#27272A] bg-[#111114] px-3 py-1 text-xs text-[#A1A1AA]">
+    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#1E293B] bg-[#0F172A] px-3 py-1 text-xs text-[#94A3B8]">
       <span
         className={`h-2 w-2 rounded-full ${
-          isStale ? 'bg-amber-400' : 'bg-emerald-400'
+          isStale ? 'bg-amber-400' : 'bg-cyan-400'
         }`}
       />
-      <span className="font-medium text-[#FAFAFA]">{sourceLabel}</span>
+      <span className="font-medium text-[#F8FAFC]">{sourceLabel}</span>
       <span>•</span>
       <span className="inline-flex items-center gap-1">
         <Clock className="h-3 w-3" />
@@ -97,7 +97,7 @@ export function FreshnessBadge({ meta, lastUpdated }) {
         </span>
       )}
       {!isStale && isCached && (
-        <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-300">
+        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
           CACHED
         </span>
       )}
