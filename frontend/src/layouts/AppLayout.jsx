@@ -96,7 +96,7 @@ export function AppLayout() {
           <CoinPulseLogo className="h-8 w-8 shrink-0" />
           <div>
             <span className="font-heading text-base font-extrabold tracking-tight text-white">
-              CoinPulse
+              COINPULSE <span className="text-[#22D3EE]">AI</span>
             </span>
             <p className="text-[10px] text-[#FBBF24] font-medium">Read the Signal</p>
           </div>

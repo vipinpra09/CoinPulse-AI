@@ -7,17 +7,35 @@ export function CoinPulseLogo({ className = 'h-8 w-8' }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="14" fill="#121216" stroke="#2A2418" strokeWidth="2" />
+      <rect width="64" height="64" rx="14" fill="#0B111E" stroke="#2A2418" strokeWidth="1.5" />
       <path
-        d="M44 19.5A16.5 16.5 0 1 0 44 44.5"
-        stroke="#D4AF37"
-        strokeWidth="6"
+        d="M46 18.5A18 18 0 0 0 15.2 29.5"
+        stroke="#2563EB"
+        strokeWidth="4.2"
         strokeLinecap="round"
       />
       <path
-        d="M22 32H28L31.5 23L36.5 41L40 32H48"
-        stroke="#FBBF24"
-        strokeWidth="3.8"
+        d="M15.2 34.5A18 18 0 0 0 46 45.5"
+        stroke="#2563EB"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M41.5 22.5A12 12 0 0 0 21 29.5"
+        stroke="#06B6D4"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M21 34.5A12 12 0 0 0 41.5 41.5"
+        stroke="#06B6D4"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M15 32H26L29.5 23L34.5 41L38 32H49"
+        stroke="#22D3EE"
+        strokeWidth="3.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
