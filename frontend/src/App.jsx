@@ -14,6 +14,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { EdgeCheckPage } from './pages/EdgeCheckPage';
 import { ExplorerPage } from './pages/ExplorerPage';
 import { JournalPage } from './pages/JournalPage';
+import { LandingPage } from './pages/LandingPage';
 import { MethodologyPage } from './pages/MethodologyPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { PulseAIPage } from './pages/PulseAIPage';
@@ -41,8 +42,9 @@ export function App() {
           <TradingProvider>
             <BrowserRouter>
               <Routes>
+                <Route path="/" element={<LandingPage />} />
                 <Route element={<AppLayout />}>
-                  <Route path="/" element={<StartHerePage />} />
+                  <Route path="/hub" element={<StartHerePage />} />
                   <Route path="/edge-check" element={<EdgeCheckPage />} />
                   <Route path="/explorer" element={<ExplorerPage />} />
                   <Route path="/portfolio" element={<PortfolioPage />} />

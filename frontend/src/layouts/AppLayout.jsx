@@ -113,7 +113,7 @@ export function AppLayout() {
 
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
         <div className="space-y-1">
-          {renderLink('/', 'Command Hub', Compass, null, true)}
+          {renderLink('/hub', 'Command Hub', Compass, null, true)}
           {renderLink('/dashboard', 'Market Pulse', Home)}
           {renderLink('/compare', 'Asset Compare', GitCompare)}
         </div>
