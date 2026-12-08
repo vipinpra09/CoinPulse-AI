@@ -50,10 +50,10 @@ export function MarkdownRenderer({ content }) {
   const flushList = (keyPrefix) => {
     if (listBuffer.length === 0) return;
     elements.push(
-      <ul key={`${keyPrefix}-list`} className="space-y-1.5 pl-4 text-sm text-slate-300">
+      <ul key={`${keyPrefix}-list`} className="space-y-1.5 pl-4 text-sm text-zinc-300">
         {listBuffer.map((item, idx) => (
           <li key={idx} className="flex items-start gap-2">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#06B6D4]" />
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FBBF24]" />
             <span>{renderInline(item)}</span>
           </li>
         ))}
@@ -76,7 +76,7 @@ export function MarkdownRenderer({ content }) {
       elements.push(
         <h3
           key={`h-${idx}`}
-          className="mt-4 first:mt-0 border-b border-[#1E293B] pb-1.5 font-heading text-sm font-bold uppercase tracking-wider text-[#06B6D4]"
+          className="mt-4 first:mt-0 border-b border-[#2A2418] pb-1.5 font-heading text-sm font-bold uppercase tracking-wider text-[#FBBF24]"
         >
           {renderInline(title)}
         </h3>

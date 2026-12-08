@@ -483,7 +483,7 @@ export function ExplorerPage() {
 
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#2563EB] py-2.5 text-xs font-bold text-white hover:bg-blue-600"
+              className="w-full rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] py-2.5 text-xs font-bold text-[#09090B] hover:brightness-110"
             >
               Open Practice {tradeSide} Position
             </button>

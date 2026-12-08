@@ -7,16 +7,16 @@ export function CoinPulseLogo({ className = 'h-8 w-8' }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="14" fill="#0B1220" />
+      <rect width="64" height="64" rx="14" fill="#121216" stroke="#2A2418" strokeWidth="2" />
       <path
         d="M44 19.5A16.5 16.5 0 1 0 44 44.5"
-        stroke="#2563EB"
+        stroke="#D4AF37"
         strokeWidth="6"
         strokeLinecap="round"
       />
       <path
         d="M22 32H28L31.5 23L36.5 41L40 32H48"
-        stroke="#06B6D4"
+        stroke="#FBBF24"
         strokeWidth="3.8"
         strokeLinecap="round"
         strokeLinejoin="round"

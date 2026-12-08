@@ -82,7 +82,7 @@ export function FreshnessBadge({ meta, lastUpdated }) {
     <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#1E293B] bg-[#0F172A] px-3 py-1 text-xs text-[#94A3B8]">
       <span
         className={`h-2 w-2 rounded-full ${
-          isStale ? 'bg-amber-400' : 'bg-cyan-400'
+          isStale ? 'bg-amber-400' : 'bg-[#FBBF24]'
         }`}
       />
       <span className="font-medium text-[#F8FAFC]">{sourceLabel}</span>

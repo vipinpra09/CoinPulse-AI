@@ -61,8 +61,8 @@ export function AppLayout() {
   const navLinkClass = ({ isActive }) =>
     `flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-[#2563EB] text-white shadow-sm shadow-blue-950/60'
-        : 'text-slate-400 hover:bg-[#131C31] hover:text-white'
+        ? 'bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] text-[#09090B] font-semibold shadow-sm shadow-amber-950/50'
+        : 'text-zinc-400 hover:bg-[#161512] hover:text-[#FBBF24]'
     }`;
 
   const renderLink = (to, label, Icon, badge = null, end = false) => (
@@ -78,7 +78,7 @@ export function AppLayout() {
         <span>{label}</span>
       </span>
       {badge !== null && (
-        <span className="rounded-full bg-[#06B6D4] px-1.5 py-0.5 font-financial text-[10px] font-bold text-[#0B1220]">
+        <span className="rounded-full bg-[#FBBF24] px-1.5 py-0.5 font-financial text-[10px] font-bold text-[#09090B]">
           {badge}
         </span>
       )}
@@ -86,8 +86,8 @@ export function AppLayout() {
   );
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#080E1A] border-r border-[#1E293B] text-[#F8FAFC]">
-      <div className="flex items-center justify-between px-5 py-4 border-b border-[#1E293B]">
+    <div className="flex h-full flex-col bg-[#09090B] border-r border-[#2A2418] text-[#FAFAFA]">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-[#2A2418]">
         <NavLink
           to="/"
           className="flex items-center gap-2.5"
@@ -98,7 +98,7 @@ export function AppLayout() {
             <span className="font-heading text-base font-extrabold tracking-tight text-white">
               CoinPulse
             </span>
-            <p className="text-[10px] text-[#06B6D4] font-medium">Read the Signal</p>
+            <p className="text-[10px] text-[#FBBF24] font-medium">Read the Signal</p>
           </div>
         </NavLink>
         <button
@@ -158,14 +158,14 @@ export function AppLayout() {
         </div>
       </nav>
 
-      <div className="border-t border-[#1E293B] px-4 py-3 text-xs text-slate-400">
+      <div className="border-t border-[#2A2418] px-4 py-3 text-xs text-zinc-400">
         <div className="flex items-center justify-between">
           <span>Practice Cash</span>
-          <span className="font-financial font-semibold text-white">{formatUsd(balance)}</span>
+          <span className="font-financial font-semibold text-[#FBBF24]">{formatUsd(balance)}</span>
         </div>
         <div className="mt-1 flex items-center justify-between">
           <span>Data Feed</span>
-          <span className="font-mono text-[11px] text-[#06B6D4]">
+          <span className="font-mono text-[11px] text-[#D4AF37]">
             {cmcMode === 'authenticated-pro-api' ? 'CMC Pro Live' : 'CMC Public'}
           </span>
         </div>
@@ -174,7 +174,7 @@ export function AppLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#0B1220] text-[#F8FAFC]">
+    <div className="flex min-h-screen bg-[#0A0A0D] text-[#FAFAFA]">
       <aside className="hidden w-60 shrink-0 lg:block">{sidebarContent}</aside>
 
       {mobileOpen && (
@@ -189,17 +189,17 @@ export function AppLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Live Market Pulse Ticker Strip */}
-        <div className="border-b border-[#1E293B] bg-[#080E1A] px-4 py-2 text-xs sm:px-8">
+        <div className="border-b border-[#2A2418] bg-[#09090B] px-4 py-2 text-xs sm:px-8">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-4">
               {topCoins.map((c) => (
                 <Link
                   key={c.symbol}
                   to={`/asset/${c.symbol}`}
-                  className="inline-flex items-center gap-1.5 hover:text-[#06B6D4]"
+                  className="inline-flex items-center gap-1.5 hover:text-[#FBBF24]"
                 >
                   <span className="font-semibold text-white">{c.symbol}</span>
-                  <span className="font-financial text-slate-300">{formatUsd(c.price)}</span>
+                  <span className="font-financial text-zinc-300">{formatUsd(c.price)}</span>
                   <span
                     className={`font-financial text-[11px] ${
                       (c.percentChange24h ?? 0) >= 0 ? 'text-emerald-400' : 'text-red-400'
@@ -210,7 +210,7 @@ export function AppLayout() {
                 </Link>
               ))}
               {ov && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-400">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-zinc-400">
                   <span>BTC Dom:</span>
                   <strong className="font-financial text-white">
                     {ov.btcDominance?.toFixed(1)}%
@@ -218,9 +218,9 @@ export function AppLayout() {
                 </span>
               )}
               {sentiment && (
-                <span className="inline-flex items-center gap-1.5 text-slate-400">
+                <span className="inline-flex items-center gap-1.5 text-zinc-400">
                   <span>Fear &amp; Greed:</span>
-                  <strong className="font-financial text-[#06B6D4]">
+                  <strong className="font-financial text-[#FBBF24]">
                     {sentiment.value}/100 ({sentiment.classification})
                   </strong>
                 </span>
@@ -231,14 +231,14 @@ export function AppLayout() {
               <button
                 type="button"
                 onClick={resetDemo}
-                className="rounded-md border border-[#1E293B] bg-[#0F172A] px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:border-[#2563EB] hover:text-white"
+                className="rounded-md border border-[#2A2418] bg-[#121216] px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:border-[#FBBF24] hover:text-[#FBBF24]"
               >
                 Reset demo
               </button>
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="rounded-lg border border-[#1E293B] p-1 text-slate-300 hover:bg-slate-800 lg:hidden"
+                className="rounded-lg border border-[#2A2418] p-1 text-zinc-300 hover:bg-zinc-800 lg:hidden"
                 aria-label="Open navigation"
               >
                 <Menu className="h-4 w-4" />

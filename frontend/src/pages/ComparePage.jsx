@@ -21,7 +21,7 @@ import {
   formatUsd,
 } from '../utils/format';
 
-const COLORS = ['#2563EB', '#06B6D4', '#16A34A'];
+const COLORS = ['#D4AF37', '#F59E0B', '#22C55E'];
 
 export function ComparePage() {
   const [selectedSymbols, setSelectedSymbols] = useState(['BTC', 'ETH', 'SOL']);
@@ -87,7 +87,7 @@ export function ComparePage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-heading text-2xl font-extrabold text-white flex items-center gap-2">
-            <GitCompare className="h-6 w-6 text-[#06B6D4]" />
+            <GitCompare className="h-6 w-6 text-[#FBBF24]" />
             Asset Compare Matrix
           </h1>
           <p className="mt-1 text-sm text-slate-400">

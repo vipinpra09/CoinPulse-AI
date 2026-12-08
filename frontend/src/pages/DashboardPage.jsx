@@ -226,12 +226,12 @@ export function DashboardPage() {
               {
                 label: 'Bitcoin Dominance',
                 pct: overview.btcDominance ?? 0,
-                color: 'bg-[#2563EB]',
+                color: 'bg-[#F59E0B]',
               },
               {
                 label: 'Ethereum Dominance',
                 pct: overview.ethDominance ?? 0,
-                color: 'bg-[#06B6D4]',
+                color: 'bg-[#D4AF37]',
               },
               {
                 label: 'Stablecoin Share',
@@ -297,7 +297,7 @@ export function DashboardPage() {
                       fontSize: '12px',
                     }}
                   />
-                  <Bar dataKey="volumeB" fill="#3B82F6" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="volumeB" fill="#F59E0B" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -324,8 +324,8 @@ export function DashboardPage() {
                 <AreaChart data={sentimentHistory} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="sentimentGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#06B6D4" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#06B6D4" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#FBBF24" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#FBBF24" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
@@ -347,7 +347,7 @@ export function DashboardPage() {
                   <Area
                     type="monotone"
                     dataKey="value"
-                    stroke="#06B6D4"
+                    stroke="#FBBF24"
                     strokeWidth={2.5}
                     fill="url(#sentimentGrad)"
                   />
@@ -383,12 +383,12 @@ export function DashboardPage() {
               {
                 label: 'Bitcoin Dominance',
                 pct: overview.btcDominance ?? 0,
-                color: 'bg-[#2563EB]',
+                color: 'bg-[#F59E0B]',
               },
               {
                 label: 'Ethereum Dominance',
                 pct: overview.ethDominance ?? 0,
-                color: 'bg-[#06B6D4]',
+                color: 'bg-[#D4AF37]',
               },
               {
                 label: 'Stablecoin Share',
@@ -501,12 +501,12 @@ export function DashboardPage() {
               {
                 label: 'Bitcoin Dominance',
                 pct: overview.btcDominance ?? 0,
-                color: 'bg-[#2563EB]',
+                color: 'bg-[#F59E0B]',
               },
               {
                 label: 'Ethereum Dominance',
                 pct: overview.ethDominance ?? 0,
-                color: 'bg-[#06B6D4]',
+                color: 'bg-[#D4AF37]',
               },
               {
                 label: 'Stablecoin Share',
