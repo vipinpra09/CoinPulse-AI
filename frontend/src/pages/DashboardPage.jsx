@@ -30,6 +30,7 @@ import {
   KpiSkeleton,
   TableSkeleton,
 } from '../components/UiStates';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { askPulseAI, fetchAnomalies, fetchMarketOverview } from '../services/api';
 import {
   extractErrorMessage,
@@ -611,8 +612,8 @@ export function DashboardPage() {
             </div>
             {aiBrief ? (
               <div className="space-y-2">
-                <div className="max-h-64 overflow-y-auto rounded-lg bg-[#09090B] p-3.5 text-xs leading-relaxed text-zinc-200 whitespace-pre-wrap border border-[#27272A]">
-                  {aiBrief.answer}
+                <div className="max-h-72 overflow-y-auto rounded-lg bg-[#09090B] p-4 border border-[#27272A]">
+                  <MarkdownRenderer content={aiBrief.answer} />
                 </div>
                 <p className="text-[11px] text-[#A1A1AA]">
                   Grounded at {formatTimestamp(aiBrief.groundedAt)} • Model: {aiBrief.model}

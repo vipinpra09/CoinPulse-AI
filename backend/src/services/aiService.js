@@ -68,8 +68,9 @@ function buildMarketContext({ overview, sentiment, assets, anomalies, focusSymbo
 
 export async function generateMarketResearch({ question, focusSymbol, marketData }) {
   const context = buildMarketContext({ ...marketData, focusSymbol });
+  const apiKey = env.GEMINI_API_KEY?.trim();
 
-  if (!env.GEMINI_API_KEY) {
+  if (!apiKey) {
     return {
       answer: buildDeterministicFallbackAnswer(question, context),
       model: 'deterministic-fallback (GEMINI_API_KEY not configured)',
@@ -79,7 +80,7 @@ export async function generateMarketResearch({ question, focusSymbol, marketData
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+    const ai = new GoogleGenAI({ apiKey });
     const userPrompt = `PROVIDED_MARKET_CONTEXT:
 ${JSON.stringify(context, null, 2)}
 

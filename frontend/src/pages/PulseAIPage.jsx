@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { Bot, Send, ShieldCheck, Sparkles, User } from 'lucide-react';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { askPulseAI } from '../services/api';
 import { extractErrorMessage, formatTimestamp } from '../utils/format';
 
@@ -161,8 +162,12 @@ export function PulseAIPage() {
                 </span>
               )}
             </div>
-            <div className="whitespace-pre-wrap text-sm leading-relaxed text-zinc-200">
-              {msg.content}
+            <div className="text-sm leading-relaxed text-slate-200">
+              {msg.role === 'assistant' ? (
+                <MarkdownRenderer content={msg.content} />
+              ) : (
+                <p className="whitespace-pre-wrap">{msg.content}</p>
+              )}
             </div>
           </div>
         ))}

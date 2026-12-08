@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Bot, FlaskConical, Play } from 'lucide-react';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { useTrading } from '../context/TradingContext';
 import { askPulseAI, fetchAssetQuotes } from '../services/api';
 import { formatPercent, formatUsd } from '../utils/format';
@@ -150,8 +151,8 @@ export function BacktestPage() {
         </div>
 
         {aiResult && (
-          <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-4 text-sm leading-relaxed text-zinc-200 whitespace-pre-wrap">
-            {aiResult.answer}
+          <div className="rounded-lg border border-[#1E293B] bg-[#0B1220] p-4">
+            <MarkdownRenderer content={aiResult.answer} />
           </div>
         )}
       </div>
