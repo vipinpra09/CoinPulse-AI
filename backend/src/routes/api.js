@@ -5,6 +5,7 @@ import { aiRateLimiter } from '../middleware/rateLimiter.js';
 import { generateMarketResearch } from '../services/aiService.js';
 import {
   getAssetBySymbol,
+  getCmcCallLogs,
   getGlobalOverview,
   getListings,
   getMarketSentiment,
@@ -40,6 +41,13 @@ apiRouter.get('/health', async (_req, res) => {
     mlService: mlHealth,
     database: dbHealth,
     aiConfigured: Boolean(process.env.GEMINI_API_KEY),
+  });
+});
+
+apiRouter.get('/cmc/logs', (_req, res) => {
+  return sendSuccess(res, {
+    mode: cmcConfig.useKeyless ? 'keyless-public-api' : 'authenticated-pro-api',
+    logs: getCmcCallLogs(),
   });
 });
 

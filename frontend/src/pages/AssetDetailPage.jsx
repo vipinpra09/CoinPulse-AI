@@ -61,10 +61,10 @@ export function AssetDetailPage() {
       <div className="space-y-4">
         <Link
           to="/explorer"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Explorer
+          Back to Markets
         </Link>
         <ErrorBanner
           message={extractErrorMessage(detailQuery.error)}
@@ -79,34 +79,33 @@ export function AssetDetailPage() {
 
   return (
     <div className="space-y-6">
-      {/* Breadcrumb & Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
             to="/explorer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Market Explorer
+            Markets
           </Link>
           <div className="mt-2 flex items-center gap-3">
             {asset.info?.logo && (
               <img
                 src={asset.info.logo}
                 alt={asset.name}
-                className="h-9 w-9 rounded-full border border-[#E2E8F0]"
+                className="h-9 w-9 rounded-full border border-[#27272A]"
               />
             )}
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-heading text-2xl font-extrabold text-[#0F172A]">
+                <h1 className="font-heading text-2xl font-extrabold text-white">
                   {asset.name}
                 </h1>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 font-financial text-xs font-semibold text-[#64748B]">
+                <span className="rounded-md bg-[#18181B] px-2 py-0.5 font-financial text-xs font-semibold text-[#A1A1AA]">
                   {asset.symbol}
                 </span>
                 {asset.rank && (
-                  <span className="rounded-md bg-blue-50 px-2 py-0.5 font-financial text-xs font-semibold text-[#2563EB]">
+                  <span className="rounded-md bg-blue-950/60 px-2 py-0.5 font-financial text-xs font-semibold text-blue-300">
                     Rank #{asset.rank}
                   </span>
                 )}
@@ -126,8 +125,8 @@ export function AssetDetailPage() {
             onClick={() => toggleSymbol(asset.symbol)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold ${
               saved
-                ? 'border-amber-300 bg-amber-50 text-amber-800'
-                : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-50'
+                ? 'border-amber-700 bg-amber-950/50 text-amber-300'
+                : 'border-[#27272A] bg-[#111114] text-white hover:bg-[#18181B]'
             }`}
           >
             <Star className={`h-3.5 w-3.5 ${saved ? 'fill-amber-400 text-amber-400' : ''}`} />
@@ -135,7 +134,7 @@ export function AssetDetailPage() {
           </button>
           <Link
             to={`/ai?symbol=${encodeURIComponent(asset.symbol)}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-[#09090B] hover:bg-zinc-200"
           >
             <Bot className="h-3.5 w-3.5" />
             Ask PulseAI
@@ -143,83 +142,87 @@ export function AssetDetailPage() {
         </div>
       </div>
 
-      {/* Price & Core KPIs */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-          <p className="text-xs font-semibold uppercase text-[#64748B]">Current Price</p>
-          <p className="mt-2 font-financial text-2xl font-bold text-[#0F172A]">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Current Price</p>
+          <p className="mt-2 font-financial text-2xl font-bold text-white">
             {formatUsd(asset.price)}
           </p>
           <p
             className={`mt-2 font-financial text-xs font-semibold ${
-              (asset.percentChange24h ?? 0) >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'
+              (asset.percentChange24h ?? 0) >= 0 ? 'text-emerald-400' : 'text-red-400'
             }`}
           >
             {formatPercent(asset.percentChange24h)} (24h)
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-          <p className="text-xs font-semibold uppercase text-[#64748B]">Market Cap</p>
-          <p className="mt-2 font-financial text-2xl font-bold text-[#0F172A]">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Market Cap</p>
+          <p className="mt-2 font-financial text-2xl font-bold text-white">
             {formatCompactUsd(asset.marketCap)}
           </p>
-          <p className="mt-2 text-xs text-[#64748B]">
+          <p className="mt-2 text-xs text-[#A1A1AA]">
             Dominance:{' '}
-            <span className="font-financial font-semibold text-[#0F172A]">
+            <span className="font-financial font-semibold text-white">
               {asset.marketCapDominance != null ? `${asset.marketCapDominance.toFixed(2)}%` : '—'}
             </span>
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-          <p className="text-xs font-semibold uppercase text-[#64748B]">24h Trading Volume</p>
-          <p className="mt-2 font-financial text-2xl font-bold text-[#0F172A]">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">24h Trading Volume</p>
+          <p className="mt-2 font-financial text-2xl font-bold text-white">
             {formatCompactUsd(asset.volume24h)}
           </p>
-          <p className="mt-2 text-xs text-[#64748B]">
+          <p className="mt-2 text-xs text-[#A1A1AA]">
             24h Vol Change:{' '}
-            <span className="font-financial font-semibold text-[#0F172A]">
+            <span className="font-financial font-semibold text-white">
               {formatPercent(asset.volumeChange24h)}
             </span>
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-          <p className="text-xs font-semibold uppercase text-[#64748B]">Vol / Market Cap Proxy</p>
-          <p className="mt-2 font-financial text-2xl font-bold text-[#0F172A]">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Vol / Market Cap Proxy</p>
+          <p className="mt-2 font-financial text-2xl font-bold text-white">
             {formatRatioPercent(asset.volumeToMarketCapRatio)}
           </p>
-          <p className="mt-2 text-xs text-[#64748B]">Turnover proxy (not order-book depth)</p>
+          <p className="mt-2 text-xs text-[#A1A1AA]">Turnover proxy (not order-book depth)</p>
         </div>
       </div>
 
-      {/* Multi-Horizon Performance Chart + PulseDetect Signal */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-          <h2 className="font-heading text-base font-bold text-[#0F172A]">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+          <h2 className="font-heading text-base font-bold text-white">
             Multi-Horizon Price Change (%)
           </h2>
-          <p className="mb-4 text-xs text-[#64748B]">
+          <p className="mb-4 text-xs text-[#A1A1AA]">
             Percentage change across CMC-reported lookback horizons
           </p>
           {horizons.length > 0 ? (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={horizons} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="horizon" tick={{ fontSize: 12, fill: '#64748B' }} />
-                  <YAxis tick={{ fontSize: 12, fill: '#64748B' }} unit="%" />
-                  <ReferenceLine y={0} stroke="#94A3B8" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
+                  <XAxis dataKey="horizon" tick={{ fontSize: 12, fill: '#A1A1AA' }} />
+                  <YAxis tick={{ fontSize: 12, fill: '#A1A1AA' }} unit="%" />
+                  <ReferenceLine y={0} stroke="#52525B" />
                   <Tooltip
                     formatter={(val) => [`${Number(val).toFixed(2)}%`, 'Change']}
-                    contentStyle={{ borderRadius: '8px', borderColor: '#E2E8F0', fontSize: '12px' }}
+                    contentStyle={{
+                      backgroundColor: '#111114',
+                      borderColor: '#27272A',
+                      borderRadius: '8px',
+                      color: '#FAFAFA',
+                      fontSize: '12px',
+                    }}
                   />
                   <Bar dataKey="changePercent" radius={[4, 4, 0, 0]}>
                     {horizons.map((entry, idx) => (
                       <Cell
                         key={idx}
-                        fill={entry.changePercent >= 0 ? '#16A34A' : '#DC2626'}
+                        fill={entry.changePercent >= 0 ? '#22C55E' : '#EF4444'}
                       />
                     ))}
                   </Bar>
@@ -227,16 +230,15 @@ export function AssetDetailPage() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="text-sm text-[#64748B]">Multi-horizon quote data unavailable.</p>
+            <p className="text-sm text-[#A1A1AA]">Multi-horizon quote data unavailable.</p>
           )}
         </div>
 
-        {/* PulseDetect ML Signal */}
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Activity className="h-4 w-4 text-[#2563EB]" />
-              <h2 className="font-heading text-base font-bold text-[#0F172A]">
+              <Activity className="h-4 w-4 text-blue-400" />
+              <h2 className="font-heading text-base font-bold text-white">
                 PulseDetect Anomaly Assessment
               </h2>
             </div>
@@ -245,9 +247,9 @@ export function AssetDetailPage() {
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   anomaly.isAnomaly
                     ? anomaly.severity === 'high'
-                      ? 'bg-red-100 text-[#DC2626]'
-                      : 'bg-amber-100 text-[#D97706]'
-                    : 'bg-emerald-100 text-[#16A34A]'
+                      ? 'bg-red-950 text-red-300'
+                      : 'bg-amber-950 text-amber-300'
+                    : 'bg-emerald-950 text-emerald-300'
                 }`}
               >
                 {anomaly.label}
@@ -257,26 +259,26 @@ export function AssetDetailPage() {
 
           {anomaly ? (
             <div className="mt-4 space-y-4">
-              <div className="flex items-center justify-between rounded-lg bg-[#F8FAFC] p-3 border border-[#E2E8F0]">
-                <span className="text-xs font-medium text-[#64748B]">Isolation Forest Score</span>
-                <span className="font-financial text-base font-bold text-[#0F172A]">
+              <div className="flex items-center justify-between rounded-lg bg-[#18181B] p-3 border border-[#27272A]">
+                <span className="text-xs font-medium text-[#A1A1AA]">Isolation Forest Score</span>
+                <span className="font-financial text-base font-bold text-white">
                   {anomaly.anomalyScore.toFixed(4)}
                 </span>
               </div>
-              <p className="text-sm leading-relaxed text-[#0F172A]">{anomaly.explanation}</p>
+              <p className="text-sm leading-relaxed text-zinc-200">{anomaly.explanation}</p>
               {anomaly.unusualFeatures.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase text-[#64748B] mb-2">
+                  <p className="text-xs font-semibold uppercase text-[#A1A1AA] mb-2">
                     Statistical Deviations (vs Top-100 Peer Mean)
                   </p>
                   <div className="space-y-2">
                     {anomaly.unusualFeatures.map((uf) => (
                       <div
                         key={uf.feature}
-                        className="flex items-center justify-between rounded-lg border border-[#E2E8F0] px-3 py-2 text-xs"
+                        className="flex items-center justify-between rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 text-xs"
                       >
-                        <span className="font-medium text-[#0F172A]">{uf.label}</span>
-                        <span className="font-financial font-semibold text-[#2563EB]">
+                        <span className="font-medium text-white">{uf.label}</span>
+                        <span className="font-financial font-semibold text-blue-400">
                           {uf.zScore != null ? `${uf.zScore > 0 ? '+' : ''}${uf.zScore}σ` : uf.direction}
                         </span>
                       </div>
@@ -286,38 +288,37 @@ export function AssetDetailPage() {
               )}
             </div>
           ) : (
-            <p className="mt-4 text-sm text-[#64748B]">
+            <p className="mt-4 text-sm text-[#A1A1AA]">
               PulseDetect ML service is currently unavailable for this asset.
             </p>
           )}
         </div>
       </div>
 
-      {/* Supply & Metadata */}
-      <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-        <h2 className="font-heading text-base font-bold text-[#0F172A]">Supply &amp; Project Info</h2>
+      <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+        <h2 className="font-heading text-base font-bold text-white">Supply &amp; Project Info</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <p className="text-xs text-[#64748B]">Circulating Supply</p>
-            <p className="mt-1 font-financial text-sm font-semibold text-[#0F172A]">
+            <p className="text-xs text-[#A1A1AA]">Circulating Supply</p>
+            <p className="mt-1 font-financial text-sm font-semibold text-white">
               {asset.circulatingSupply?.toLocaleString() ?? '—'} {asset.symbol}
             </p>
           </div>
           <div>
-            <p className="text-xs text-[#64748B]">Total Supply</p>
-            <p className="mt-1 font-financial text-sm font-semibold text-[#0F172A]">
+            <p className="text-xs text-[#A1A1AA]">Total Supply</p>
+            <p className="mt-1 font-financial text-sm font-semibold text-white">
               {asset.totalSupply?.toLocaleString() ?? '—'}
             </p>
           </div>
           <div>
-            <p className="text-xs text-[#64748B]">Max Supply</p>
-            <p className="mt-1 font-financial text-sm font-semibold text-[#0F172A]">
+            <p className="text-xs text-[#A1A1AA]">Max Supply</p>
+            <p className="mt-1 font-financial text-sm font-semibold text-white">
               {asset.maxSupply ? asset.maxSupply.toLocaleString() : 'Uncapped / N/A'}
             </p>
           </div>
         </div>
         {asset.info?.description && (
-          <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-relaxed text-[#64748B]">
+          <p className="mt-4 border-t border-[#27272A] pt-4 text-sm leading-relaxed text-[#A1A1AA]">
             {asset.info.description}
           </p>
         )}
@@ -326,7 +327,7 @@ export function AssetDetailPage() {
             href={websiteUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline"
+            className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-400 hover:underline"
           >
             Official Website <ExternalLink className="h-3 w-3" />
           </a>

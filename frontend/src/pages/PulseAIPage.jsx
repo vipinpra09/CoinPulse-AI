@@ -18,7 +18,9 @@ export function PulseAIPage() {
   const initialSymbol = searchParams.get('symbol') || '';
 
   const [question, setQuestion] = useState(
-    initialSymbol ? `Analyze ${initialSymbol.toUpperCase()} using current market data and PulseDetect signals.` : ''
+    initialSymbol
+      ? `Analyze ${initialSymbol.toUpperCase()} using current market data and PulseDetect signals.`
+      : ''
   );
   const [focusSymbol, setFocusSymbol] = useState(initialSymbol.toUpperCase());
   const [messages, setMessages] = useState([]);
@@ -78,22 +80,21 @@ export function PulseAIPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="font-heading text-2xl font-extrabold text-white">
             PulseAI — Grounded Market Research Assistant
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
-            Ask questions about live CoinMarketCap data and PulseDetect ML findings. Responses separate observed facts from interpretation.
+          <p className="mt-1 text-sm text-[#A1A1AA]">
+            Ask questions about live CoinMarketCap data and PulseDetect ML findings.
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800/60 bg-emerald-950/40 px-3 py-1 text-xs font-medium text-emerald-300">
           <ShieldCheck className="h-3.5 w-3.5" />
           Data-Grounded Mode
         </div>
       </div>
 
-      {/* Suggested Prompts */}
-      <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+      <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
+        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
           Suggested Research Prompts
         </p>
         <div className="flex flex-wrap gap-2">
@@ -103,24 +104,23 @@ export function PulseAIPage() {
               type="button"
               disabled={researchMutation.isPending}
               onClick={() => handleQuickPrompt(q)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#2563EB] hover:bg-blue-50/50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-zinc-500 hover:text-white disabled:opacity-50"
             >
-              <Sparkles className="h-3 w-3 text-[#2563EB]" />
+              <Sparkles className="h-3 w-3 text-blue-400" />
               {q}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Conversation Thread */}
       <div className="space-y-4">
         {messages.length === 0 && (
-          <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-white p-8 text-center">
-            <Bot className="mx-auto h-8 w-8 text-[#2563EB]" />
-            <p className="mt-2 font-heading text-base font-bold text-[#0F172A]">
+          <div className="rounded-xl border border-dashed border-[#27272A] bg-[#111114] p-8 text-center">
+            <Bot className="mx-auto h-8 w-8 text-blue-400" />
+            <p className="mt-2 font-heading text-base font-bold text-white">
               Ready to analyze live market data
             </p>
-            <p className="mx-auto mt-1 max-w-lg text-sm text-[#64748B]">
+            <p className="mx-auto mt-1 max-w-lg text-sm text-[#A1A1AA]">
               Click a suggested prompt above or type your own question below. PulseAI retrieves live
               CoinMarketCap metrics and PulseDetect anomaly scores before answering.
             </p>
@@ -132,66 +132,65 @@ export function PulseAIPage() {
             key={msg.id}
             className={`rounded-xl border p-4 ${
               msg.role === 'user'
-                ? 'border-blue-200 bg-blue-50/50'
-                : 'border-[#E2E8F0] bg-white'
+                ? 'border-zinc-600 bg-[#18181B]'
+                : 'border-[#27272A] bg-[#111114]'
             }`}
           >
             <div className="mb-2 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2 font-semibold text-[#0F172A]">
+              <div className="flex items-center gap-2 font-semibold text-white">
                 {msg.role === 'user' ? (
                   <>
-                    <User className="h-4 w-4 text-[#2563EB]" />
+                    <User className="h-4 w-4 text-blue-400" />
                     <span>You</span>
                     {msg.focusSymbol && (
-                      <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-[10px] text-[#2563EB]">
+                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-blue-300">
                         Focus: {msg.focusSymbol}
                       </span>
                     )}
                   </>
                 ) : (
                   <>
-                    <Bot className="h-4 w-4 text-[#06B6D4]" />
+                    <Bot className="h-4 w-4 text-cyan-400" />
                     <span>PulseAI</span>
                   </>
                 )}
               </div>
               {msg.groundedAt && (
-                <span className="text-[11px] text-[#64748B]">
+                <span className="text-[11px] text-[#A1A1AA]">
                   Data retrieved: {formatTimestamp(msg.groundedAt)} • {msg.model}
                 </span>
               )}
             </div>
-            <div className="whitespace-pre-wrap text-sm leading-relaxed text-[#0F172A]">
+            <div className="whitespace-pre-wrap text-sm leading-relaxed text-zinc-200">
               {msg.content}
             </div>
           </div>
         ))}
 
         {researchMutation.isPending && (
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 text-sm text-[#64748B] animate-pulse">
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4 text-sm text-[#A1A1AA] animate-pulse">
             Retrieving live CoinMarketCap metrics &amp; PulseDetect signals, then synthesizing research...
           </div>
         )}
 
         {researchMutation.isError && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <div className="rounded-xl border border-red-900/60 bg-red-950/30 p-4 text-sm text-red-200">
             {extractErrorMessage(researchMutation.error)}
           </div>
         )}
       </div>
 
-      {/* Input Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-3"
+        className="rounded-xl border border-[#27272A] bg-[#111114] p-4 space-y-3"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             type="text"
             value={focusSymbol}
             onChange={(e) => setFocusSymbol(e.target.value.toUpperCase())}
-            placeholder="Focus symbol (optional, e.g. BTC)"
-            className="sm:w-52 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 font-mono text-sm focus:border-[#2563EB] focus:bg-white focus:outline-none"
+            placeholder="Focus symbol (optional)"
+            className="sm:w-52 rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 font-mono text-sm text-white placeholder:text-zinc-500"
           />
           <input
             type="text"
@@ -199,18 +198,18 @@ export function PulseAIPage() {
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask PulseAI about market conditions, liquidity, or anomalies..."
             maxLength={800}
-            className="flex-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm focus:border-[#2563EB] focus:bg-white focus:outline-none"
+            className="flex-1 rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 text-sm text-white placeholder:text-zinc-500"
           />
           <button
             type="submit"
             disabled={researchMutation.isPending || question.trim().length < 3}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
             Ask PulseAI
           </button>
         </div>
-        <p className="text-[11px] text-[#64748B]">
+        <p className="text-[11px] text-[#A1A1AA]">
           Informational market research only. PulseAI never invents prices or guarantees future performance.
         </p>
       </form>

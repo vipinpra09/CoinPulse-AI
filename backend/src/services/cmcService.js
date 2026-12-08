@@ -10,6 +10,22 @@ import {
 } from '../validators/cmcSchemas.js';
 
 const inFlightRequests = new Map();
+const cmcCallLogs = [];
+
+function recordCmcCall(entry) {
+  cmcCallLogs.unshift({
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    timestamp: new Date().toISOString(),
+    ...entry,
+  });
+  if (cmcCallLogs.length > 40) {
+    cmcCallLogs.length = 40;
+  }
+}
+
+export function getCmcCallLogs() {
+  return cmcCallLogs;
+}
 
 function buildCmcClient() {
   const headers = {
@@ -53,11 +69,30 @@ async function fetchWithRetry(endpointPath, params = {}) {
   const promise = (async () => {
     let lastError;
     for (let attempt = 0; attempt <= cmcConfig.maxRetries; attempt++) {
+      const startedAt = Date.now();
       try {
         const response = await cmcClient.get(urlPath, { params });
+        recordCmcCall({
+          endpoint: endpointPath,
+          mode: cmcConfig.useKeyless ? 'keyless' : 'pro',
+          status: response.status,
+          latencyMs: Date.now() - startedAt,
+          creditCount: response.data?.status?.credit_count ?? 1,
+          params,
+          sample: response.data?.status ?? null,
+        });
         return response.data;
       } catch (err) {
         lastError = err;
+        recordCmcCall({
+          endpoint: endpointPath,
+          mode: cmcConfig.useKeyless ? 'keyless' : 'pro',
+          status: err.response?.status ?? 0,
+          latencyMs: Date.now() - startedAt,
+          creditCount: 0,
+          params,
+          error: err.message,
+        });
         const canRetry = attempt < cmcConfig.maxRetries && isRetryableError(err);
         logger.warn(
           {

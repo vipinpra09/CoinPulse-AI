@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Activity, Info, Play } from 'lucide-react';
@@ -18,13 +18,19 @@ import {
   FreshnessBadge,
   TableSkeleton,
 } from '../components/UiStates';
+import { useTrading } from '../context/TradingContext';
 import { fetchAnomalies, fetchMarketListings, runAnomalyAnalysis } from '../services/api';
 import { extractErrorMessage, formatPercent, formatRatioPercent } from '../utils/format';
 
 export function PulseDetectPage() {
+  const { markTourStep } = useTrading();
   const [contamination, setContamination] = useState(0.12);
   const [onlyFlagged, setOnlyFlagged] = useState(true);
   const [overrideData, setOverrideData] = useState(null);
+
+  useEffect(() => {
+    markTourStep(10);
+  }, [markTourStep]);
 
   const anomaliesQuery = useQuery({
     queryKey: ['anomalies-page', contamination],
@@ -75,20 +81,19 @@ export function PulseDetectPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="font-heading text-2xl font-extrabold text-white">
             PulseDetect — ML Anomaly Detection
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[#A1A1AA]">
             Scikit-learn Isolation Forest cross-sectional outlier detection across top 100 CMC assets.
           </p>
         </div>
         {meta && <FreshnessBadge meta={meta} />}
       </div>
 
-      {/* Controls */}
-      <div className="flex flex-col gap-4 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-[#27272A] bg-[#111114] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-4">
-          <label className="flex items-center gap-3 text-sm font-medium text-[#0F172A]">
+          <label className="flex items-center gap-3 text-sm font-medium text-white">
             <span>Contamination ({Math.round(contamination * 100)}%):</span>
             <input
               type="range"
@@ -100,15 +105,15 @@ export function PulseDetectPage() {
                 setContamination(Number(e.target.value));
                 setOverrideData(null);
               }}
-              className="accent-[#2563EB]"
+              className="accent-blue-500"
             />
           </label>
-          <label className="inline-flex items-center gap-2 text-sm text-[#0F172A] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-sm text-white cursor-pointer">
             <input
               type="checkbox"
               checked={onlyFlagged}
               onChange={(e) => setOnlyFlagged(e.target.checked)}
-              className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+              className="rounded border-zinc-600 bg-[#18181B]"
             />
             Show flagged anomalies only
           </label>
@@ -118,7 +123,7 @@ export function PulseDetectPage() {
           type="button"
           onClick={() => rerunMutation.mutate()}
           disabled={rerunMutation.isPending}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 disabled:opacity-60"
         >
           <Play className="h-3.5 w-3.5" />
           {rerunMutation.isPending ? 'Running Model...' : 'Run Fresh Analysis'}
@@ -126,7 +131,7 @@ export function PulseDetectPage() {
       </div>
 
       {payload?.warning && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="rounded-xl border border-amber-800/60 bg-amber-950/30 p-4 text-sm text-amber-200">
           {payload.warning}
         </div>
       )}
@@ -138,56 +143,54 @@ export function PulseDetectPage() {
         />
       )}
 
-      {/* Summary & Honesty Note */}
       {summary && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <p className="text-xs font-semibold uppercase text-[#64748B]">Assets Analyzed</p>
-            <p className="mt-1 font-financial text-2xl font-bold text-[#0F172A]">
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
+            <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Assets Analyzed</p>
+            <p className="mt-1 font-financial text-2xl font-bold text-white">
               {summary.totalAnalyzed}
             </p>
           </div>
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <p className="text-xs font-semibold uppercase text-[#64748B]">Outliers Flagged</p>
-            <p className="mt-1 font-financial text-2xl font-bold text-[#DC2626]">
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
+            <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Outliers Flagged</p>
+            <p className="mt-1 font-financial text-2xl font-bold text-red-400">
               {summary.anomalyCount}
             </p>
           </div>
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-            <p className="text-xs font-semibold uppercase text-[#64748B]">Model Configuration</p>
-            <p className="mt-1 font-mono text-xs font-semibold text-[#0F172A]">{summary.model}</p>
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
+            <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Model Configuration</p>
+            <p className="mt-1 font-mono text-xs font-semibold text-white">{summary.model}</p>
           </div>
         </div>
       )}
 
-      {/* Scatter Plot */}
       {normalPoints.length + anomalyPoints.length > 0 && (
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-3">
-            <h2 className="font-heading text-base font-bold text-[#0F172A]">
+            <h2 className="font-heading text-base font-bold text-white">
               Cross-Market Activity Map (24h % Change vs Vol/MCap %)
             </h2>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#A1A1AA]">
               Blue = normal peer cluster • Red = Isolation Forest statistical outliers
             </p>
           </div>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 10, right: 16, bottom: 10, left: -10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
                 <XAxis
                   type="number"
                   dataKey="change24h"
                   name="24h Change"
                   unit="%"
-                  tick={{ fontSize: 12, fill: '#64748B' }}
+                  tick={{ fontSize: 12, fill: '#A1A1AA' }}
                 />
                 <YAxis
                   type="number"
                   dataKey="volMcapPct"
                   name="Vol/MCap"
                   unit="%"
-                  tick={{ fontSize: 12, fill: '#64748B' }}
+                  tick={{ fontSize: 12, fill: '#A1A1AA' }}
                 />
                 <ZAxis range={[50, 50]} />
                 <Tooltip
@@ -196,8 +199,8 @@ export function PulseDetectPage() {
                     if (!active || !tipPayload?.length) return null;
                     const d = tipPayload[0].payload;
                     return (
-                      <div className="rounded-lg border border-[#E2E8F0] bg-white p-2.5 text-xs shadow-md">
-                        <p className="font-bold text-[#0F172A]">{d.symbol}</p>
+                      <div className="rounded-lg border border-[#27272A] bg-[#111114] p-2.5 text-xs text-white shadow-md">
+                        <p className="font-bold">{d.symbol}</p>
                         <p>24h Change: {formatPercent(d.change24h)}</p>
                         <p>Vol/MCap: {d.volMcapPct}%</p>
                         <p>Anomaly Score: {d.score.toFixed(3)}</p>
@@ -205,15 +208,14 @@ export function PulseDetectPage() {
                     );
                   }}
                 />
-                <Scatter name="Normal" data={normalPoints} fill="#2563EB" fillOpacity={0.55} />
-                <Scatter name="Outlier" data={anomalyPoints} fill="#DC2626" />
+                <Scatter name="Normal" data={normalPoints} fill="#3B82F6" fillOpacity={0.6} />
+                <Scatter name="Outlier" data={anomalyPoints} fill="#EF4444" />
               </ScatterChart>
             </ResponsiveContainer>
           </div>
         </div>
       )}
 
-      {/* Results List */}
       {anomaliesQuery.isLoading ? (
         <TableSkeleton rows={6} />
       ) : displayedResults.length === 0 ? (
@@ -228,29 +230,29 @@ export function PulseDetectPage() {
             return (
               <div
                 key={item.symbol}
-                className="rounded-xl border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-slate-300"
+                className="rounded-xl border border-[#27272A] bg-[#111114] p-4 transition-colors hover:border-zinc-500"
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Activity
                       className={`h-4 w-4 ${
-                        item.isAnomaly ? 'text-[#DC2626]' : 'text-[#16A34A]'
+                        item.isAnomaly ? 'text-red-400' : 'text-emerald-400'
                       }`}
                     />
                     <Link
                       to={`/asset/${item.symbol}`}
-                      className="font-heading text-base font-bold text-[#0F172A] hover:text-[#2563EB]"
+                      className="font-heading text-base font-bold text-white hover:text-blue-400"
                     >
                       {item.name || item.symbol}{' '}
-                      <span className="font-normal text-[#64748B]">({item.symbol})</span>
+                      <span className="font-normal text-[#A1A1AA]">({item.symbol})</span>
                     </Link>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         item.severity === 'high'
-                          ? 'bg-red-100 text-[#DC2626]'
+                          ? 'bg-red-950 text-red-300'
                           : item.severity === 'moderate'
-                            ? 'bg-amber-100 text-[#D97706]'
-                            : 'bg-emerald-100 text-[#16A34A]'
+                            ? 'bg-amber-950 text-amber-300'
+                            : 'bg-emerald-950 text-emerald-300'
                       }`}
                     >
                       {item.label}
@@ -259,31 +261,31 @@ export function PulseDetectPage() {
                   <div className="flex items-center gap-4 text-xs">
                     {asset && (
                       <>
-                        <span className="font-financial text-[#64748B]">
+                        <span className="font-financial text-[#A1A1AA]">
                           24h: {formatPercent(asset.percentChange24h)}
                         </span>
-                        <span className="font-financial text-[#64748B]">
+                        <span className="font-financial text-[#A1A1AA]">
                           Vol/MCap: {formatRatioPercent(asset.volumeToMarketCapRatio)}
                         </span>
                       </>
                     )}
-                    <span className="rounded bg-slate-100 px-2 py-1 font-financial font-semibold text-[#0F172A]">
+                    <span className="rounded bg-[#18181B] px-2 py-1 font-financial font-semibold text-white">
                       Score: {item.anomalyScore.toFixed(3)}
                     </span>
                   </div>
                 </div>
 
-                <p className="mt-2 text-sm text-[#64748B]">{item.explanation}</p>
+                <p className="mt-2 text-sm text-[#A1A1AA]">{item.explanation}</p>
 
                 {item.unusualFeatures.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {item.unusualFeatures.map((uf) => (
                       <span
                         key={uf.feature}
-                        className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#0F172A]"
+                        className="rounded-md border border-[#27272A] bg-[#18181B] px-2.5 py-1 text-xs text-white"
                       >
                         {uf.label}:{' '}
-                        <strong className="font-financial text-[#2563EB]">
+                        <strong className="font-financial text-blue-400">
                           {uf.zScore != null ? `${uf.zScore > 0 ? '+' : ''}${uf.zScore}σ` : uf.direction}
                         </strong>
                       </span>
@@ -296,15 +298,13 @@ export function PulseDetectPage() {
         </div>
       )}
 
-      {/* ML Honesty Notice */}
-      <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-xs leading-relaxed text-slate-700">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+      <div className="flex items-start gap-3 rounded-xl border border-[#27272A] bg-[#111114] p-4 text-xs leading-relaxed text-[#A1A1AA]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
         <div>
-          <strong className="text-[#0F172A]">How to interpret PulseDetect:</strong> Isolation Forest
-          identifies observations that differ statistically from the broader cross-market peer group
-          (e.g., unusually high volume-to-market-cap turnover or sharp price swings). Feature
-          attributions are computed separately via z-scores. An anomaly flag is{' '}
-          <strong>not</strong> a prediction of future price direction or a trading recommendation.
+          <strong className="text-white">How to interpret PulseDetect:</strong> Isolation Forest
+          identifies observations that differ statistically from the broader cross-market peer group.
+          Feature attributions are computed separately via z-scores. An anomaly flag is{' '}
+          <strong className="text-white">not</strong> a prediction of future price direction.
         </div>
       </div>
     </div>

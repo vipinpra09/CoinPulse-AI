@@ -41,12 +41,12 @@ import {
 } from '../utils/format';
 
 function ChangePill({ value }) {
-  if (value === null || value === undefined) return <span className="text-[#64748B]">—</span>;
+  if (value === null || value === undefined) return <span className="text-[#A1A1AA]">—</span>;
   const positive = value >= 0;
   return (
     <span
       className={`inline-flex items-center gap-0.5 font-financial text-xs font-semibold ${
-        positive ? 'text-[#16A34A]' : 'text-[#DC2626]'
+        positive ? 'text-emerald-400' : 'text-red-400'
       }`}
     >
       {positive ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
@@ -76,9 +76,7 @@ export function DashboardPage() {
         question:
           'Summarize current crypto market conditions, sentiment, and the top PulseDetect anomaly signals in plain English.',
       }),
-    onSuccess: (res) => {
-      setAiBrief(res.data);
-    },
+    onSuccess: (res) => setAiBrief(res.data),
   });
 
   const overview = overviewQuery.data?.data?.overview;
@@ -104,13 +102,12 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="font-heading text-2xl font-extrabold text-white">
             Market Intelligence Dashboard
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[#A1A1AA]">
             Real-time CoinMarketCap market metrics, sentiment, and statistical anomaly signals.
           </p>
         </div>
@@ -123,7 +120,7 @@ export function DashboardPage() {
               anomaliesQuery.refetch();
             }}
             disabled={overviewQuery.isFetching}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#27272A] bg-[#111114] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#18181B] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${overviewQuery.isFetching ? 'animate-spin' : ''}`} />
             Refresh
@@ -138,69 +135,68 @@ export function DashboardPage() {
         />
       )}
 
-      {/* KPI Cards */}
       {overviewQuery.isLoading ? (
         <KpiSkeleton count={4} />
       ) : overview ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
               Global Market Cap
             </p>
-            <p className="mt-2 font-financial text-2xl font-bold text-[#0F172A]">
+            <p className="mt-2 font-financial text-2xl font-bold text-white">
               {formatCompactUsd(overview.totalMarketCap)}
             </p>
             <div className="mt-2 flex items-center gap-2">
               <ChangePill value={overview.marketCapChange24h} />
-              <span className="text-xs text-[#64748B]">vs yesterday</span>
+              <span className="text-xs text-[#A1A1AA]">vs yesterday</span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
               24h Trading Volume
             </p>
-            <p className="mt-2 font-financial text-2xl font-bold text-[#0F172A]">
+            <p className="mt-2 font-financial text-2xl font-bold text-white">
               {formatCompactUsd(overview.totalVolume24h)}
             </p>
             <div className="mt-2 flex items-center gap-2">
               <ChangePill value={overview.volumeChange24h} />
-              <span className="text-xs text-[#64748B]">vs yesterday</span>
+              <span className="text-xs text-[#A1A1AA]">vs yesterday</span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
               Bitcoin Dominance
             </p>
-            <p className="mt-2 font-financial text-2xl font-bold text-[#0F172A]">
+            <p className="mt-2 font-financial text-2xl font-bold text-white">
               {overview.btcDominance?.toFixed(2)}%
             </p>
-            <p className="mt-2 text-xs text-[#64748B]">
+            <p className="mt-2 text-xs text-[#A1A1AA]">
               ETH Dominance:{' '}
-              <span className="font-financial font-semibold text-[#0F172A]">
+              <span className="font-financial font-semibold text-white">
                 {overview.ethDominance != null ? `${overview.ethDominance.toFixed(2)}%` : '—'}
               </span>
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
               Fear &amp; Greed Index
             </p>
             <div className="mt-2 flex items-baseline gap-2">
-              <p className="font-financial text-2xl font-bold text-[#0F172A]">
+              <p className="font-financial text-2xl font-bold text-white">
                 {sentiment ? `${sentiment.value}/100` : '—'}
               </p>
               {sentiment && (
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-[#0F172A]">
+                <span className="rounded-full bg-[#18181B] border border-[#27272A] px-2 py-0.5 text-xs font-semibold text-white">
                   {sentiment.classification}
                 </span>
               )}
             </div>
-            <p className="mt-2 text-xs text-[#64748B]">
+            <p className="mt-2 text-xs text-[#A1A1AA]">
               Active Cryptos:{' '}
-              <span className="font-financial font-semibold text-[#0F172A]">
+              <span className="font-financial font-semibold text-white">
                 {overview.activeCryptocurrencies?.toLocaleString() ?? '—'}
               </span>
             </p>
@@ -208,21 +204,16 @@ export function DashboardPage() {
         </div>
       ) : null}
 
-      {/* Charts Row */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Highest Volume Assets Chart */}
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="font-heading text-base font-bold text-[#0F172A]">
+              <h2 className="font-heading text-base font-bold text-white">
                 Highest 24h Volume Assets
               </h2>
-              <p className="text-xs text-[#64748B]">24h spot/reported trading volume ($ Billions)</p>
+              <p className="text-xs text-[#A1A1AA]">24h spot/reported trading volume ($ Billions)</p>
             </div>
-            <Link
-              to="/explorer"
-              className="text-xs font-semibold text-[#2563EB] hover:underline"
-            >
+            <Link to="/explorer" className="text-xs font-semibold text-blue-400 hover:underline">
               Explore all →
             </Link>
           </div>
@@ -230,38 +221,39 @@ export function DashboardPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={volumeChartData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="symbol" tick={{ fontSize: 12, fill: '#64748B' }} />
-                  <YAxis tick={{ fontSize: 12, fill: '#64748B' }} unit="B" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
+                  <XAxis dataKey="symbol" tick={{ fontSize: 12, fill: '#A1A1AA' }} />
+                  <YAxis tick={{ fontSize: 12, fill: '#A1A1AA' }} unit="B" />
                   <Tooltip
                     formatter={(val) => [`$${val}B`, '24h Volume']}
                     contentStyle={{
+                      backgroundColor: '#111114',
+                      borderColor: '#27272A',
                       borderRadius: '8px',
-                      borderColor: '#E2E8F0',
+                      color: '#FAFAFA',
                       fontSize: '12px',
                     }}
                   />
-                  <Bar dataKey="volumeB" fill="#2563EB" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="volumeB" fill="#3B82F6" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center text-sm text-[#64748B]">
+            <div className="flex h-64 items-center justify-center text-sm text-[#A1A1AA]">
               Volume chart unavailable.
             </div>
           )}
         </div>
 
-        {/* Fear & Greed Trend */}
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="font-heading text-base font-bold text-[#0F172A]">
+              <h2 className="font-heading text-base font-bold text-white">
                 Market Sentiment Trend (14d)
               </h2>
-              <p className="text-xs text-[#64748B]">CMC Crypto Fear &amp; Greed Index (0–100)</p>
+              <p className="text-xs text-[#A1A1AA]">CMC Crypto Fear &amp; Greed Index (0–100)</p>
             </div>
-            <Gauge className="h-5 w-5 text-[#06B6D4]" />
+            <Gauge className="h-5 w-5 text-cyan-400" />
           </div>
           {sentimentHistory.length > 0 ? (
             <div className="h-64">
@@ -269,21 +261,23 @@ export function DashboardPage() {
                 <AreaChart data={sentimentHistory} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="sentimentGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#06B6D4" stopOpacity={0.3} />
+                      <stop offset="5%" stopColor="#06B6D4" stopOpacity={0.35} />
                       <stop offset="95%" stopColor="#06B6D4" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748B' }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#A1A1AA' }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#A1A1AA' }} />
                   <Tooltip
                     formatter={(val, _name, props) => [
                       `${val} (${props.payload.classification})`,
                       'Fear & Greed',
                     ]}
                     contentStyle={{
+                      backgroundColor: '#111114',
+                      borderColor: '#27272A',
                       borderRadius: '8px',
-                      borderColor: '#E2E8F0',
+                      color: '#FAFAFA',
                       fontSize: '12px',
                     }}
                   />
@@ -298,33 +292,32 @@ export function DashboardPage() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="flex h-64 items-center justify-center text-sm text-[#64748B]">
+            <div className="flex h-64 items-center justify-center text-sm text-[#A1A1AA]">
               Historical sentiment series unavailable.
             </div>
           )}
         </div>
       </div>
 
-      {/* Top Gainers & Losers */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-3 flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-[#16A34A]" />
-            <h2 className="font-heading text-base font-bold text-[#0F172A]">Top Gainers (24h)</h2>
+            <TrendingUp className="h-4 w-4 text-emerald-400" />
+            <h2 className="font-heading text-base font-bold text-white">Top Gainers (24h)</h2>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#27272A]">
             {topGainers.map((asset) => (
               <Link
                 key={asset.id}
                 to={`/asset/${asset.symbol}`}
-                className="flex items-center justify-between py-2.5 hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors"
+                className="flex items-center justify-between py-2.5 hover:bg-[#16161A] rounded-lg px-2 -mx-2 transition-colors"
               >
                 <div>
-                  <span className="font-semibold text-sm text-[#0F172A]">{asset.symbol}</span>
-                  <span className="ml-2 text-xs text-[#64748B]">{asset.name}</span>
+                  <span className="font-semibold text-sm text-white">{asset.symbol}</span>
+                  <span className="ml-2 text-xs text-[#A1A1AA]">{asset.name}</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="font-financial text-sm text-[#0F172A]">
+                  <span className="font-financial text-sm text-white">
                     {formatUsd(asset.price)}
                   </span>
                   <ChangePill value={asset.percentChange24h} />
@@ -334,24 +327,24 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-3 flex items-center gap-2">
-            <TrendingDown className="h-4 w-4 text-[#DC2626]" />
-            <h2 className="font-heading text-base font-bold text-[#0F172A]">Top Losers (24h)</h2>
+            <TrendingDown className="h-4 w-4 text-red-400" />
+            <h2 className="font-heading text-base font-bold text-white">Top Losers (24h)</h2>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#27272A]">
             {topLosers.map((asset) => (
               <Link
                 key={asset.id}
                 to={`/asset/${asset.symbol}`}
-                className="flex items-center justify-between py-2.5 hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors"
+                className="flex items-center justify-between py-2.5 hover:bg-[#16161A] rounded-lg px-2 -mx-2 transition-colors"
               >
                 <div>
-                  <span className="font-semibold text-sm text-[#0F172A]">{asset.symbol}</span>
-                  <span className="ml-2 text-xs text-[#64748B]">{asset.name}</span>
+                  <span className="font-semibold text-sm text-white">{asset.symbol}</span>
+                  <span className="ml-2 text-xs text-[#A1A1AA]">{asset.name}</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="font-financial text-sm text-[#0F172A]">
+                  <span className="font-financial text-sm text-white">
                     {formatUsd(asset.price)}
                   </span>
                   <ChangePill value={asset.percentChange24h} />
@@ -362,17 +355,16 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Recent PulseDetect Signals + AI Brief */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Activity className="h-4 w-4 text-[#2563EB]" />
-              <h2 className="font-heading text-base font-bold text-[#0F172A]">
+              <Activity className="h-4 w-4 text-blue-400" />
+              <h2 className="font-heading text-base font-bold text-white">
                 Recent PulseDetect Signals
               </h2>
             </div>
-            <Link to="/anomalies" className="text-xs font-semibold text-[#2563EB] hover:underline">
+            <Link to="/anomalies" className="text-xs font-semibold text-blue-400 hover:underline">
               View all →
             </Link>
           </div>
@@ -384,26 +376,26 @@ export function DashboardPage() {
                 <Link
                   key={item.symbol}
                   to={`/asset/${item.symbol}`}
-                  className="block rounded-lg border border-[#E2E8F0] p-3 hover:border-[#2563EB] transition-colors"
+                  className="block rounded-lg border border-[#27272A] bg-[#18181B] p-3 hover:border-zinc-500 transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-[#0F172A]">{item.symbol}</span>
+                      <span className="font-semibold text-sm text-white">{item.symbol}</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           item.severity === 'high'
-                            ? 'bg-red-100 text-[#DC2626]'
-                            : 'bg-amber-100 text-[#D97706]'
+                            ? 'bg-red-950 text-red-300'
+                            : 'bg-amber-950 text-amber-300'
                         }`}
                       >
                         {item.label}
                       </span>
                     </div>
-                    <span className="font-financial text-xs font-semibold text-[#64748B]">
+                    <span className="font-financial text-xs font-semibold text-[#A1A1AA]">
                       Score: {item.anomalyScore.toFixed(3)}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs text-[#64748B] line-clamp-2">{item.explanation}</p>
+                  <p className="mt-1.5 text-xs text-[#A1A1AA] line-clamp-2">{item.explanation}</p>
                 </Link>
               ))}
             </div>
@@ -418,31 +410,30 @@ export function DashboardPage() {
           )}
         </div>
 
-        {/* AI Market Summary */}
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 flex flex-col justify-between">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5 flex flex-col justify-between">
           <div>
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Bot className="h-4 w-4 text-[#06B6D4]" />
-                <h2 className="font-heading text-base font-bold text-[#0F172A]">
+                <Bot className="h-4 w-4 text-cyan-400" />
+                <h2 className="font-heading text-base font-bold text-white">
                   PulseAI Market Brief
                 </h2>
               </div>
-              <Link to="/ai" className="text-xs font-semibold text-[#2563EB] hover:underline">
+              <Link to="/ai" className="text-xs font-semibold text-blue-400 hover:underline">
                 Open PulseAI →
               </Link>
             </div>
             {aiBrief ? (
               <div className="space-y-2">
-                <div className="max-h-64 overflow-y-auto rounded-lg bg-[#F8FAFC] p-3.5 text-xs leading-relaxed text-[#0F172A] whitespace-pre-wrap border border-[#E2E8F0]">
+                <div className="max-h-64 overflow-y-auto rounded-lg bg-[#09090B] p-3.5 text-xs leading-relaxed text-zinc-200 whitespace-pre-wrap border border-[#27272A]">
                   {aiBrief.answer}
                 </div>
-                <p className="text-[11px] text-[#64748B]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   Grounded at {formatTimestamp(aiBrief.groundedAt)} • Model: {aiBrief.model}
                 </p>
               </div>
             ) : (
-              <p className="text-sm text-[#64748B]">
+              <p className="text-sm text-[#A1A1AA]">
                 Generate an instant, data-grounded market brief combining live CoinMarketCap metrics,
                 Fear &amp; Greed sentiment, and PulseDetect ML findings.
               </p>
@@ -453,7 +444,7 @@ export function DashboardPage() {
               type="button"
               onClick={() => aiBriefMutation.mutate()}
               disabled={aiBriefMutation.isPending}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 disabled:opacity-60"
             >
               <Sparkles className="h-3.5 w-3.5" />
               {aiBriefMutation.isPending
@@ -466,20 +457,19 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Market Activity Table */}
       {highestVolume.length > 0 && (
-        <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
-          <div className="border-b border-[#E2E8F0] px-5 py-4 flex items-center justify-between">
-            <h2 className="font-heading text-base font-bold text-[#0F172A]">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] overflow-hidden">
+          <div className="border-b border-[#27272A] px-5 py-4 flex items-center justify-between">
+            <h2 className="font-heading text-base font-bold text-white">
               Market Activity Snapshot
             </h2>
-            <Link to="/explorer" className="text-xs font-semibold text-[#2563EB] hover:underline">
+            <Link to="/explorer" className="text-xs font-semibold text-blue-400 hover:underline">
               Full Explorer →
             </Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#F8FAFC] text-xs font-semibold uppercase text-[#64748B]">
+              <thead className="bg-[#18181B] text-xs font-semibold uppercase text-[#A1A1AA]">
                 <tr>
                   <th className="px-5 py-3">Asset</th>
                   <th className="px-5 py-3 text-right">Price</th>
@@ -489,26 +479,28 @@ export function DashboardPage() {
                   <th className="px-5 py-3 text-right">Vol / MCap</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#27272A]">
                 {highestVolume.map((a) => (
-                  <tr key={a.id} className="hover:bg-slate-50">
+                  <tr key={a.id} className="hover:bg-[#16161A]">
                     <td className="px-5 py-3">
-                      <Link to={`/asset/${a.symbol}`} className="font-semibold text-[#0F172A] hover:text-[#2563EB]">
+                      <Link to={`/asset/${a.symbol}`} className="font-semibold text-white hover:text-blue-400">
                         {a.name}{' '}
-                        <span className="font-normal text-[#64748B]">({a.symbol})</span>
+                        <span className="font-normal text-[#A1A1AA]">({a.symbol})</span>
                       </Link>
                     </td>
-                    <td className="px-5 py-3 text-right font-financial">{formatUsd(a.price)}</td>
+                    <td className="px-5 py-3 text-right font-financial text-white">
+                      {formatUsd(a.price)}
+                    </td>
                     <td className="px-5 py-3 text-right">
                       <ChangePill value={a.percentChange24h} />
                     </td>
-                    <td className="px-5 py-3 text-right font-financial">
+                    <td className="px-5 py-3 text-right font-financial text-zinc-300">
                       {formatCompactUsd(a.volume24h)}
                     </td>
-                    <td className="px-5 py-3 text-right font-financial">
+                    <td className="px-5 py-3 text-right font-financial text-zinc-300">
                       {formatCompactUsd(a.marketCap)}
                     </td>
-                    <td className="px-5 py-3 text-right font-financial text-[#64748B]">
+                    <td className="px-5 py-3 text-right font-financial text-[#A1A1AA]">
                       {formatRatioPercent(a.volumeToMarketCapRatio)}
                     </td>
                   </tr>

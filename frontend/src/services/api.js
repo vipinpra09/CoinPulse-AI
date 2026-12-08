@@ -51,3 +51,8 @@ export async function askPulseAI(payload) {
   const { data } = await apiClient.post('/ai/research', payload);
   return data;
 }
+
+export async function fetchCmcLogs() {
+  const { data } = await apiClient.get('/cmc/logs');
+  return data;
+}

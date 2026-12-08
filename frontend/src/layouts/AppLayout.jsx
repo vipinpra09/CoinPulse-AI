@@ -1,37 +1,32 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   Activity,
+  BarChart3,
+  Bell,
   BookOpen,
   Bot,
+  Bookmark,
   Compass,
-  LayoutDashboard,
+  Database,
+  FlaskConical,
+  Home,
   Menu,
-  Search,
-  ShieldAlert,
+  Scale,
   SlidersHorizontal,
-  Star,
+  TrendingUp,
+  Wallet,
   X,
 } from 'lucide-react';
 import { CoinPulseLogo } from '../components/Logo';
-import { fetchHealth } from '../services/api';
-
-const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/explorer', label: 'Market Explorer', icon: Compass },
-  { to: '/anomalies', label: 'PulseDetect', icon: Activity },
-  { to: '/ai', label: 'PulseAI', icon: Bot },
-  { to: '/scanner', label: 'PulseScan', icon: SlidersHorizontal },
-  { to: '/risk', label: 'PulseRisk', icon: ShieldAlert },
-  { to: '/watchlist', label: 'Watchlist', icon: Star },
-  { to: '/methodology', label: 'Methodology', icon: BookOpen },
-];
+import { useTrading } from '../context/TradingContext';
+import { fetchAnomalies, fetchHealth } from '../services/api';
+import { formatUsd } from '../utils/format';
 
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [quickSearch, setQuickSearch] = useState('');
-  const navigate = useNavigate();
+  const { balance, journal, resetDemo } = useTrading();
 
   const healthQuery = useQuery({
     queryKey: ['system-health'],
@@ -40,142 +35,169 @@ export function AppLayout() {
     retry: 1,
   });
 
-  const mlStatus = healthQuery.data?.data?.mlService?.status;
+  const anomaliesQuery = useQuery({
+    queryKey: ['sidebar-anomalies-count'],
+    queryFn: () => fetchAnomalies({ onlyFlagged: 'true', contamination: 0.12 }),
+    staleTime: 60_000,
+    retry: 1,
+  });
+
+  const alertCount = (anomaliesQuery.data?.data?.results?.length ?? 0) + 2;
   const cmcMode = healthQuery.data?.data?.cmcMode;
 
-  const handleQuickSearch = (e) => {
-    e.preventDefault();
-    const trimmed = quickSearch.trim();
-    if (!trimmed) return;
-    navigate(`/explorer?search=${encodeURIComponent(trimmed)}`);
-    setQuickSearch('');
-    setMobileOpen(false);
-  };
-
   const navLinkClass = ({ isActive }) =>
-    `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+    `flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-[#2563EB] text-white shadow-sm'
-        : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+        ? 'bg-[#18181B] text-white border border-[#27272A]'
+        : 'text-[#A1A1AA] hover:bg-[#141418] hover:text-white border border-transparent'
     }`;
 
+  const renderLink = (to, label, Icon, badge = null, end = false) => (
+    <NavLink
+      key={to}
+      to={to}
+      end={end}
+      className={navLinkClass}
+      onClick={() => setMobileOpen(false)}
+    >
+      <span className="flex items-center gap-3">
+        <Icon className="h-4 w-4 shrink-0" />
+        <span>{label}</span>
+      </span>
+      {badge !== null && (
+        <span className="rounded-full bg-white px-1.5 py-0.5 font-financial text-[10px] font-bold text-[#09090B]">
+          {badge}
+        </span>
+      )}
+    </NavLink>
+  );
+
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#0B1220] text-white">
-      <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-        <NavLink to="/" className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
-          <CoinPulseLogo className="h-9 w-9 shrink-0" />
-          <div>
-            <span className="font-heading text-lg font-extrabold tracking-tight text-white">
-              CoinPulse
-            </span>
-            <p className="text-[11px] text-slate-400">Market Intelligence</p>
-          </div>
+    <div className="flex h-full flex-col bg-[#09090B] border-r border-[#27272A] text-[#FAFAFA]">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-[#27272A]">
+        <NavLink
+          to="/"
+          className="flex items-center gap-2.5"
+          onClick={() => setMobileOpen(false)}
+        >
+          <CoinPulseLogo className="h-7 w-7 shrink-0" />
+          <span className="font-heading text-base font-extrabold tracking-tight text-white">
+            CoinPulse
+          </span>
         </NavLink>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+          className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white lg:hidden"
           aria-label="Close navigation"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={navLinkClass}
-              onClick={() => setMobileOpen(false)}
-            >
-              <Icon className="h-4 w-4 shrink-0" />
-              <span>{item.label}</span>
-            </NavLink>
-          );
-        })}
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+        <div className="space-y-1">
+          {renderLink('/', 'Start here', Compass, null, true)}
+          {renderLink('/edge-check', 'Edge Check', Scale)}
+        </div>
+
+        <div>
+          <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+            Practice
+          </p>
+          <div className="space-y-0.5">
+            {renderLink('/explorer', 'Markets', TrendingUp)}
+            {renderLink('/portfolio', 'Portfolio', Wallet)}
+            {renderLink('/backtest', 'Test', FlaskConical)}
+            {renderLink('/strategies', 'Strategies', Bookmark)}
+            {renderLink('/alerts', 'Alerts', Bell, alertCount)}
+          </div>
+        </div>
+
+        <div>
+          <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+            Journal
+          </p>
+          <div className="space-y-0.5">
+            {renderLink('/dashboard', 'Dashboard', Home)}
+            {renderLink('/journal', 'Journal', BookOpen, journal.length)}
+            {renderLink('/analytics', 'Analytics', BarChart3)}
+          </div>
+        </div>
+
+        <div>
+          <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+            Data &amp; AI
+          </p>
+          <div className="space-y-0.5">
+            {renderLink('/cmc-data', 'CMC data', Database)}
+            {renderLink('/anomalies', 'PulseDetect', Activity)}
+            {renderLink('/ai', 'PulseAI', Bot)}
+            {renderLink('/scanner', 'PulseScan', SlidersHorizontal)}
+          </div>
+        </div>
       </nav>
 
-      <div className="border-t border-slate-800 p-4 text-xs text-slate-400">
+      <div className="border-t border-[#27272A] px-4 py-3 text-xs text-[#A1A1AA]">
         <div className="flex items-center justify-between">
-          <span>CMC Data</span>
-          <span className="font-mono text-[11px] text-slate-200">
-            {cmcMode === 'authenticated-pro-api' ? 'Pro API' : 'Public API'}
+          <span>Practice Cash</span>
+          <span className="font-financial font-semibold text-white">{formatUsd(balance)}</span>
+        </div>
+        <div className="mt-1 flex items-center justify-between">
+          <span>Feed</span>
+          <span className="font-mono text-[11px] text-emerald-400">
+            {cmcMode === 'authenticated-pro-api' ? 'CMC Pro Live' : 'CMC Public'}
           </span>
         </div>
-        <div className="mt-1.5 flex items-center justify-between">
-          <span>PulseDetect ML</span>
-          <span
-            className={`inline-flex items-center gap-1.5 font-medium ${
-              mlStatus === 'ok' ? 'text-emerald-400' : 'text-amber-400'
-            }`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                mlStatus === 'ok' ? 'bg-emerald-400' : 'bg-amber-400'
-              }`}
-            />
-            {mlStatus === 'ok' ? 'Online' : 'Standby'}
-          </span>
-        </div>
-        <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-          Independent market intelligence tool. Not financial advice.
-        </p>
       </div>
     </div>
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#0F172A]">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 lg:block">{sidebarContent}</aside>
+    <div className="flex min-h-screen bg-[#09090B] text-[#FAFAFA]">
+      <aside className="hidden w-56 shrink-0 lg:block">{sidebarContent}</aside>
 
-      {/* Mobile Sidebar Overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/60"
+            className="fixed inset-0 bg-black/70"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-10 w-64 max-w-[80vw]">{sidebarContent}</aside>
         </div>
       )}
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
-          <div className="flex items-center gap-3">
+        {/* Top Demo Banner matching PaperEdge */}
+        <header className="sticky top-0 z-30 border-b border-[#27272A] bg-[#09090B]/95 px-4 py-3 backdrop-blur sm:px-8">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-xl border border-[#27272A] bg-[#111114] px-4 py-2.5">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                className="rounded-lg border border-[#27272A] p-1.5 text-zinc-300 hover:bg-zinc-800 lg:hidden"
+                aria-label="Open navigation"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+              <p className="text-xs leading-relaxed text-[#A1A1AA]">
+                <strong className="text-white">Live on real CoinMarketCap data</strong> with Neon
+                PostgreSQL persistence. Trade with practice money, add holdings, and start bots —
+                saved in this browser.
+              </p>
+            </div>
             <button
               type="button"
-              onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-[#E2E8F0] p-2 text-[#0F172A] hover:bg-slate-100 lg:hidden"
-              aria-label="Open navigation"
+              onClick={resetDemo}
+              className="shrink-0 rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 transition-colors"
             >
-              <Menu className="h-5 w-5" />
+              Reset demo
             </button>
-            <form onSubmit={handleQuickSearch} className="relative w-56 sm:w-80">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
-              <input
-                type="search"
-                value={quickSearch}
-                onChange={(e) => setQuickSearch(e.target.value)}
-                placeholder="Search symbol or coin (e.g. BTC)..."
-                className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pl-9 pr-3 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:bg-white focus:outline-none"
-              />
-            </form>
-          </div>
-
-          <div className="hidden items-center gap-2 text-xs text-[#64748B] sm:flex">
-            <span className="font-medium text-[#0F172A]">Read the Market.</span>
-            <span>Understand the Signal.</span>
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto max-w-7xl">
+        <main className="flex-1 px-4 py-6 sm:px-8">
+          <div className="mx-auto max-w-5xl">
             <Outlet />
           </div>
         </main>

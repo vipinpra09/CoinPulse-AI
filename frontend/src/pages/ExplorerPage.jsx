@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Search, Star } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Search, Star, X } from 'lucide-react';
 import {
   EmptyState,
   ErrorBanner,
   FreshnessBadge,
   TableSkeleton,
 } from '../components/UiStates';
+import { useTrading } from '../context/TradingContext';
 import { useWatchlist } from '../context/WatchlistContext';
 import { fetchMarketListings } from '../services/api';
 import {
@@ -36,6 +37,7 @@ const MOVE_FILTERS = [
 export function ExplorerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialSearch = searchParams.get('search') || '';
+  const navigate = useNavigate();
 
   const [search, setSearch] = useState(initialSearch);
   const [sortBy, setSortBy] = useState('rank');
@@ -44,7 +46,14 @@ export function ExplorerPage() {
   const [moveFilter, setMoveFilter] = useState('all');
   const [page, setPage] = useState(1);
 
+  const [tradeAsset, setTradeAsset] = useState(null);
+  const [tradeSide, setTradeSide] = useState('LONG');
+  const [tradeLeverage, setTradeLeverage] = useState(2);
+  const [tradeSize, setTradeSize] = useState(2500);
+  const [tradeStrategy, setTradeStrategy] = useState('Breakout Momentum');
+
   const { hasSymbol, toggleSymbol } = useWatchlist();
+  const { openPosition, balance } = useTrading();
 
   useEffect(() => {
     const urlSearch = searchParams.get('search') || '';
@@ -84,6 +93,22 @@ export function ExplorerPage() {
     setPage(1);
   };
 
+  const handleOpenTrade = (e) => {
+    e.preventDefault();
+    if (!tradeAsset || tradeSize <= 0 || tradeSize > balance) return;
+    openPosition({
+      symbol: tradeAsset.symbol,
+      name: tradeAsset.name,
+      side: tradeSide,
+      leverage: tradeSide === 'SPOT' ? 1 : tradeLeverage,
+      sizeUsd: tradeSize,
+      price: tradeAsset.price,
+      strategy: tradeStrategy,
+    });
+    setTradeAsset(null);
+    navigate('/portfolio');
+  };
+
   const items = listingsQuery.data?.data?.items ?? [];
   const pagination = listingsQuery.data?.data?.pagination;
   const meta = listingsQuery.data?.meta;
@@ -101,18 +126,20 @@ export function ExplorerPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-extrabold text-[#0F172A]">Market Explorer</h1>
-          <p className="mt-1 text-sm text-[#64748B]">
-            Search, filter, and sort top cryptocurrencies by price, market cap, volume, and 24h momentum.
+          <h1 className="font-heading text-2xl font-extrabold text-white">
+            Markets &amp; Practice Trading
+          </h1>
+          <p className="mt-1 text-sm text-[#A1A1AA]">
+            Live CoinMarketCap listings. Inspect any asset or open a practice Long, Short, or Spot position.
           </p>
         </div>
         {meta && <FreshnessBadge meta={meta} />}
       </div>
 
       {/* Filters Toolbar */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#27272A] bg-[#111114] p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1AA]" />
           <input
             type="search"
             value={search}
@@ -124,7 +151,7 @@ export function ExplorerPage() {
               else setSearchParams({});
             }}
             placeholder="Filter by name or symbol..."
-            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-9 pr-3 text-sm focus:border-[#2563EB] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#27272A] bg-[#18181B] py-2 pl-9 pr-3 text-sm text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none"
           />
         </div>
 
@@ -134,8 +161,7 @@ export function ExplorerPage() {
             setMcapFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
-          aria-label="Filter by market capitalization"
+          className="rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none"
         >
           {MCAP_FILTERS.map((f) => (
             <option key={f.id} value={f.id}>
@@ -150,8 +176,7 @@ export function ExplorerPage() {
             setMoveFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
-          aria-label="Filter by 24h percentage movement"
+          className="rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none"
         >
           {MOVE_FILTERS.map((f) => (
             <option key={f.id} value={f.id}>
@@ -168,8 +193,7 @@ export function ExplorerPage() {
             setSortDir(dir);
             setPage(1);
           }}
-          className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
-          aria-label="Sort cryptocurrencies"
+          className="rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none"
         >
           <option value="rank:asc">Sort: CMC Rank (1–100)</option>
           <option value="marketCap:desc">Sort: Market Cap (High–Low)</option>
@@ -202,116 +226,106 @@ export function ExplorerPage() {
                 setMoveFilter('all');
                 setSearchParams({});
               }}
-              className="rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+              className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#09090B]"
             >
               Reset Filters
             </button>
           }
         />
       ) : (
-        <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
+        <div className="rounded-xl border border-[#27272A] bg-[#111114] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#F8FAFC] text-xs font-semibold uppercase text-[#64748B]">
+              <thead className="border-b border-[#27272A] bg-[#18181B] text-xs font-semibold uppercase text-[#A1A1AA]">
                 <tr>
                   <th className="px-4 py-3 w-10"></th>
                   <th
-                    className="px-4 py-3 cursor-pointer hover:text-[#0F172A]"
+                    className="px-4 py-3 cursor-pointer hover:text-white"
                     onClick={() => handleSort('rank')}
                   >
                     # <SortIcon col="rank" />
                   </th>
                   <th className="px-4 py-3">Asset</th>
                   <th
-                    className="px-4 py-3 text-right cursor-pointer hover:text-[#0F172A]"
+                    className="px-4 py-3 text-right cursor-pointer hover:text-white"
                     onClick={() => handleSort('price')}
                   >
                     Price <SortIcon col="price" />
                   </th>
                   <th
-                    className="px-4 py-3 text-right cursor-pointer hover:text-[#0F172A]"
+                    className="px-4 py-3 text-right cursor-pointer hover:text-white"
                     onClick={() => handleSort('percentChange24h')}
                   >
                     24h % <SortIcon col="percentChange24h" />
                   </th>
                   <th
-                    className="px-4 py-3 text-right cursor-pointer hover:text-[#0F172A]"
-                    onClick={() => handleSort('percentChange7d')}
-                  >
-                    7d % <SortIcon col="percentChange7d" />
-                  </th>
-                  <th
-                    className="px-4 py-3 text-right cursor-pointer hover:text-[#0F172A]"
+                    className="px-4 py-3 text-right cursor-pointer hover:text-white"
                     onClick={() => handleSort('marketCap')}
                   >
                     Market Cap <SortIcon col="marketCap" />
                   </th>
                   <th
-                    className="px-4 py-3 text-right cursor-pointer hover:text-[#0F172A]"
-                    onClick={() => handleSort('volume24h')}
-                  >
-                    24h Volume <SortIcon col="volume24h" />
-                  </th>
-                  <th
-                    className="px-4 py-3 text-right cursor-pointer hover:text-[#0F172A]"
+                    className="px-4 py-3 text-right cursor-pointer hover:text-white"
                     onClick={() => handleSort('volumeToMarketCapRatio')}
                   >
                     Vol/MCap <SortIcon col="volumeToMarketCapRatio" />
                   </th>
+                  <th className="px-4 py-3 text-right">Practice</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#27272A]">
                 {items.map((a) => {
                   const saved = hasSymbol(a.symbol);
                   return (
-                    <tr key={a.id} className="hover:bg-slate-50">
+                    <tr key={a.id} className="hover:bg-[#16161A]">
                       <td className="px-4 py-3">
                         <button
                           type="button"
                           onClick={() => toggleSymbol(a.symbol)}
-                          aria-label={saved ? `Remove ${a.symbol} from watchlist` : `Add ${a.symbol} to watchlist`}
-                          className="text-slate-400 hover:text-amber-500"
+                          aria-label={saved ? `Remove ${a.symbol}` : `Save ${a.symbol}`}
+                          className="text-zinc-500 hover:text-amber-400"
                         >
                           <Star
                             className={`h-4 w-4 ${saved ? 'fill-amber-400 text-amber-400' : ''}`}
                           />
                         </button>
                       </td>
-                      <td className="px-4 py-3 font-financial text-xs text-[#64748B]">
+                      <td className="px-4 py-3 font-financial text-xs text-[#A1A1AA]">
                         {a.rank ?? '—'}
                       </td>
                       <td className="px-4 py-3">
                         <Link
                           to={`/asset/${a.symbol}`}
-                          className="font-semibold text-[#0F172A] hover:text-[#2563EB]"
+                          className="font-semibold text-white hover:text-blue-400"
                         >
                           {a.name}{' '}
-                          <span className="ml-1 font-normal text-[#64748B]">{a.symbol}</span>
+                          <span className="ml-1 font-normal text-[#A1A1AA]">{a.symbol}</span>
                         </Link>
                       </td>
-                      <td className="px-4 py-3 text-right font-financial">{formatUsd(a.price)}</td>
+                      <td className="px-4 py-3 text-right font-financial text-white">
+                        {formatUsd(a.price)}
+                      </td>
                       <td
                         className={`px-4 py-3 text-right font-financial font-semibold ${
-                          (a.percentChange24h ?? 0) >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'
+                          (a.percentChange24h ?? 0) >= 0 ? 'text-emerald-400' : 'text-red-400'
                         }`}
                       >
                         {formatPercent(a.percentChange24h)}
                       </td>
-                      <td
-                        className={`px-4 py-3 text-right font-financial ${
-                          (a.percentChange7d ?? 0) >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'
-                        }`}
-                      >
-                        {formatPercent(a.percentChange7d)}
-                      </td>
-                      <td className="px-4 py-3 text-right font-financial">
+                      <td className="px-4 py-3 text-right font-financial text-zinc-300">
                         {formatCompactUsd(a.marketCap)}
                       </td>
-                      <td className="px-4 py-3 text-right font-financial">
-                        {formatCompactUsd(a.volume24h)}
-                      </td>
-                      <td className="px-4 py-3 text-right font-financial text-[#64748B]">
+                      <td className="px-4 py-3 text-right font-financial text-[#A1A1AA]">
                         {formatRatioPercent(a.volumeToMarketCapRatio)}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => setTradeAsset(a)}
+                          className="rounded-lg border border-[#27272A] bg-[#18181B] px-2.5 py-1 text-xs font-semibold text-white hover:bg-zinc-800"
+                        >
+                          Trade
+                        </button>
                       </td>
                     </tr>
                   );
@@ -320,12 +334,11 @@ export function ExplorerPage() {
             </table>
           </div>
 
-          {/* Pagination */}
           {pagination && (
-            <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs text-[#64748B]">
+            <div className="flex items-center justify-between border-t border-[#27272A] bg-[#18181B] px-4 py-3 text-xs text-[#A1A1AA]">
               <span>
-                Showing page <strong className="text-[#0F172A]">{pagination.page}</strong> of{' '}
-                <strong className="text-[#0F172A]">{pagination.totalPages}</strong> (
+                Page <strong className="text-white">{pagination.page}</strong> of{' '}
+                <strong className="text-white">{pagination.totalPages}</strong> (
                 {pagination.totalItems} assets)
               </span>
               <div className="flex items-center gap-2">
@@ -333,7 +346,7 @@ export function ExplorerPage() {
                   type="button"
                   disabled={pagination.page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-semibold text-[#0F172A] hover:bg-slate-50 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#27272A] bg-[#111114] px-2.5 py-1.5 font-semibold text-white hover:bg-zinc-800 disabled:opacity-40"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   Prev
@@ -342,7 +355,7 @@ export function ExplorerPage() {
                   type="button"
                   disabled={pagination.page >= pagination.totalPages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-semibold text-[#0F172A] hover:bg-slate-50 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#27272A] bg-[#111114] px-2.5 py-1.5 font-semibold text-white hover:bg-zinc-800 disabled:opacity-40"
                 >
                   Next
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -350,6 +363,101 @@ export function ExplorerPage() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Practice Trade Modal */}
+      {tradeAsset && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <form
+            onSubmit={handleOpenTrade}
+            className="w-full max-w-md rounded-2xl border border-[#27272A] bg-[#111114] p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="font-heading text-lg font-bold text-white">
+                Practice Trade — {tradeAsset.name} ({tradeAsset.symbol})
+              </h2>
+              <button
+                type="button"
+                onClick={() => setTradeAsset(null)}
+                className="text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 text-xs">
+              <span className="text-[#A1A1AA]">Live CMC Price</span>
+              <span className="font-financial font-bold text-white">
+                {formatUsd(tradeAsset.price)}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              {['LONG', 'SHORT', 'SPOT'].map((side) => (
+                <button
+                  key={side}
+                  type="button"
+                  onClick={() => setTradeSide(side)}
+                  className={`rounded-lg py-2 text-xs font-bold ${
+                    tradeSide === side
+                      ? side === 'SHORT'
+                        ? 'bg-red-600 text-white'
+                        : 'bg-emerald-600 text-white'
+                      : 'border border-[#27272A] bg-[#18181B] text-[#A1A1AA]'
+                  }`}
+                >
+                  {side}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs text-[#A1A1AA]">Size (USD)</label>
+                <input
+                  type="number"
+                  min="50"
+                  max={balance}
+                  value={tradeSize}
+                  onChange={(e) => setTradeSize(Number(e.target.value))}
+                  className="mt-1 w-full rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 font-financial text-sm text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#A1A1AA]">Leverage</label>
+                <select
+                  disabled={tradeSide === 'SPOT'}
+                  value={tradeSide === 'SPOT' ? 1 : tradeLeverage}
+                  onChange={(e) => setTradeLeverage(Number(e.target.value))}
+                  className="mt-1 w-full rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 font-financial text-sm text-white disabled:opacity-50"
+                >
+                  {[1, 2, 3, 5].map((lev) => (
+                    <option key={lev} value={lev}>
+                      {lev}x
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs text-[#A1A1AA]">Strategy Tag</label>
+              <input
+                type="text"
+                value={tradeStrategy}
+                onChange={(e) => setTradeStrategy(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-2 text-sm text-white"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-white py-2.5 text-xs font-bold text-[#09090B] hover:bg-zinc-200"
+            >
+              Open Practice {tradeSide} Position
+            </button>
+          </form>
         </div>
       )}
     </div>
