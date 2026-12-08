@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { cmcConfig } from '../config/cmc.js';
+import { checkDatabaseHealth } from '../db/prisma.js';
 import { aiRateLimiter } from '../middleware/rateLimiter.js';
 import { generateMarketResearch } from '../services/aiService.js';
 import {
@@ -9,6 +10,11 @@ import {
   getMarketSentiment,
 } from '../services/cmcService.js';
 import { analyzeAnomalies, checkMlHealth } from '../services/mlService.js';
+import {
+  addWatchlistSymbol,
+  getWatchlistSymbols,
+  removeWatchlistSymbol,
+} from '../services/watchlistService.js';
 import { sendError, sendSuccess } from '../utils/response.js';
 import {
   aiResearchBodySchema,
@@ -21,17 +27,18 @@ import {
 
 export const apiRouter = Router();
 
-// In-memory server-side watchlist store for API completeness; frontend persists per-user in localStorage.
-const serverWatchlist = new Set(['BTC', 'ETH', 'SOL']);
-
 apiRouter.get('/health', async (_req, res) => {
-  const mlHealth = await checkMlHealth();
+  const [mlHealth, dbHealth] = await Promise.all([
+    checkMlHealth(),
+    checkDatabaseHealth(),
+  ]);
   return sendSuccess(res, {
     status: 'ok',
     service: 'coinpulse-backend',
     uptimeSeconds: Math.round(process.uptime()),
     cmcMode: cmcConfig.useKeyless ? 'keyless-public-api' : 'authenticated-pro-api',
     mlService: mlHealth,
+    database: dbHealth,
     aiConfigured: Boolean(process.env.GEMINI_API_KEY),
   });
 });
@@ -296,12 +303,16 @@ apiRouter.post('/ai/research', aiRateLimiter, async (req, res, next) => {
 
 apiRouter.get('/watchlist', async (_req, res, next) => {
   try {
-    const listingsResult = await getListings(100);
-    const items = listingsResult.assets.filter((a) => serverWatchlist.has(a.symbol.toUpperCase()));
+    const [symbols, listingsResult] = await Promise.all([
+      getWatchlistSymbols(),
+      getListings(100),
+    ]);
+    const symbolSet = new Set(symbols.map((s) => s.toUpperCase()));
+    const items = listingsResult.assets.filter((a) => symbolSet.has(a.symbol.toUpperCase()));
     return sendSuccess(
       res,
       {
-        symbols: Array.from(serverWatchlist),
+        symbols,
         items,
       },
       listingsResult.meta
@@ -311,23 +322,23 @@ apiRouter.get('/watchlist', async (_req, res, next) => {
   }
 });
 
-apiRouter.post('/watchlist', (req, res, next) => {
+apiRouter.post('/watchlist', async (req, res, next) => {
   try {
     const { symbol } = watchlistAddBodySchema.parse(req.body);
     const upper = symbol.toUpperCase();
-    serverWatchlist.add(upper);
-    return sendSuccess(res, { symbols: Array.from(serverWatchlist), added: upper }, {}, 201);
+    const symbols = await addWatchlistSymbol(upper);
+    return sendSuccess(res, { symbols, added: upper }, {}, 201);
   } catch (err) {
     next(err);
   }
 });
 
-apiRouter.delete('/watchlist/:symbol', (req, res, next) => {
+apiRouter.delete('/watchlist/:symbol', async (req, res, next) => {
   try {
     const { symbol } = symbolParamSchema.parse(req.params);
     const upper = symbol.toUpperCase();
-    serverWatchlist.delete(upper);
-    return sendSuccess(res, { symbols: Array.from(serverWatchlist), removed: upper });
+    const symbols = await removeWatchlistSymbol(upper);
+    return sendSuccess(res, { symbols, removed: upper });
   } catch (err) {
     next(err);
   }

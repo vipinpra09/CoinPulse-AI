@@ -27,6 +27,8 @@ const envSchema = z.object({
   ML_SERVICE_URL: z.string().url().default('http://localhost:8000'),
   ML_SERVICE_SECRET: z.string().default('dev-internal-ml-secret'),
   ML_TIMEOUT_MS: z.coerce.number().int().positive().default(10000),
+
+  DATABASE_URL: z.string().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);

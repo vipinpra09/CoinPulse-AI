@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model MarketCache {
+  key       String   @id
+  payload   Json
+  fetchedAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model WatchlistItem {
+  symbol    String   @id
+  createdAt DateTime @default(now())
+}
+
+model AnomalySnapshot {
+  id            String   @id @default(cuid())
+  totalAnalyzed Int
+  anomalyCount  Int
+  model         String
+  createdAt     DateTime @default(now())
+}
