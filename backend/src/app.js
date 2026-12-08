@@ -25,6 +25,9 @@ export function createApp() {
       origin: (origin, callback) => {
         if (!origin) return callback(null, true);
         if (env.corsOrigins.includes(origin)) return callback(null, true);
+        if (process.env.VERCEL === '1' && origin.endsWith('.vercel.app')) {
+          return callback(null, true);
+        }
         return callback(new Error('Origin not allowed by CORS'));
       },
       methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
