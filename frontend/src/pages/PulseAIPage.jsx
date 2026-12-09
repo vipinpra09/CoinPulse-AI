@@ -94,8 +94,8 @@ export function PulseAIPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
-        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+      <div className="rounded-xl border border-[#2A2418] bg-[#121216] p-4">
+        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
           Suggested Research Prompts
         </p>
         <div className="flex flex-wrap gap-2">
@@ -105,9 +105,9 @@ export function PulseAIPage() {
               type="button"
               disabled={researchMutation.isPending}
               onClick={() => handleQuickPrompt(q)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-zinc-500 hover:text-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A2418] bg-[#181611] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-[#FBBF24] hover:text-[#FBBF24] disabled:opacity-50 transition-colors"
             >
-              <Sparkles className="h-3 w-3 text-blue-400" />
+              <Sparkles className="h-3 w-3 text-[#FBBF24]" />
               {q}
             </button>
           ))}
@@ -208,7 +208,7 @@ export function PulseAIPage() {
           <button
             type="submit"
             disabled={researchMutation.isPending || question.trim().length < 3}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] px-4 py-2 text-xs font-bold text-[#09090B] hover:brightness-110 disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
             Ask PulseAI

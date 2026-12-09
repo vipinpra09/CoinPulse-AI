@@ -140,8 +140,8 @@ export function DashboardPage() {
         <KpiSkeleton count={4} />
       ) : overview ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+          <div className="rounded-xl border border-[#2A2418] border-t-2 border-t-[#D4AF37] bg-[#121216] p-5 shadow-md shadow-black/30">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               Global Market Cap
             </p>
             <p className="mt-2 font-financial text-2xl font-bold text-white">
@@ -149,12 +149,12 @@ export function DashboardPage() {
             </p>
             <div className="mt-2 flex items-center gap-2">
               <ChangePill value={overview.marketCapChange24h} />
-              <span className="text-xs text-[#A1A1AA]">vs yesterday</span>
+              <span className="text-xs text-zinc-400">vs yesterday</span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+          <div className="rounded-xl border border-[#2A2418] border-t-2 border-t-[#F59E0B] bg-[#121216] p-5 shadow-md shadow-black/30">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               24h Trading Volume
             </p>
             <p className="mt-2 font-financial text-2xl font-bold text-white">
@@ -162,18 +162,18 @@ export function DashboardPage() {
             </p>
             <div className="mt-2 flex items-center gap-2">
               <ChangePill value={overview.volumeChange24h} />
-              <span className="text-xs text-[#A1A1AA]">vs yesterday</span>
+              <span className="text-xs text-zinc-400">vs yesterday</span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+          <div className="rounded-xl border border-[#2A2418] border-t-2 border-t-[#FBBF24] bg-[#121216] p-5 shadow-md shadow-black/30">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               Bitcoin Dominance
             </p>
-            <p className="mt-2 font-financial text-2xl font-bold text-white">
+            <p className="mt-2 font-financial text-2xl font-bold text-[#FBBF24]">
               {overview.btcDominance?.toFixed(2)}%
             </p>
-            <p className="mt-2 text-xs text-[#A1A1AA]">
+            <p className="mt-2 text-xs text-zinc-400">
               ETH Dominance:{' '}
               <span className="font-financial font-semibold text-white">
                 {overview.ethDominance != null ? `${overview.ethDominance.toFixed(2)}%` : '—'}
@@ -181,8 +181,8 @@ export function DashboardPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+          <div className="rounded-xl border border-[#2A2418] border-t-2 border-t-[#22D3EE] bg-[#121216] p-5 shadow-md shadow-black/30">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               Fear &amp; Greed Index
             </p>
             <div className="mt-2 flex items-baseline gap-2">
@@ -190,12 +190,12 @@ export function DashboardPage() {
                 {sentiment ? `${sentiment.value}/100` : '—'}
               </p>
               {sentiment && (
-                <span className="rounded-full bg-[#18181B] border border-[#27272A] px-2 py-0.5 text-xs font-semibold text-white">
+                <span className="rounded-full bg-[#1B1810] border border-[#2A2418] px-2 py-0.5 text-xs font-semibold text-[#FBBF24]">
                   {sentiment.classification}
                 </span>
               )}
             </div>
-            <p className="mt-2 text-xs text-[#A1A1AA]">
+            <p className="mt-2 text-xs text-zinc-400">
               Active Cryptos:{' '}
               <span className="font-financial font-semibold text-white">
                 {overview.activeCryptocurrencies?.toLocaleString() ?? '—'}

@@ -176,7 +176,9 @@ export function LandingPage() {
 
           {/* Live Market Snapshot Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#2A2418] bg-[#121216] p-6 shadow-2xl shadow-black/60 space-y-5">
+            <div className="overflow-hidden rounded-2xl border border-[#2A2418] bg-[#121216]/95 shadow-2xl shadow-black/70">
+              <div className="h-1 w-full bg-gradient-to-r from-[#D4AF37] via-[#FBBF24] to-[#22D3EE]" />
+              <div className="p-6 space-y-5">
               <div className="flex items-center justify-between border-b border-[#2A2418] pb-3">
                 <span className="font-heading text-sm font-bold text-white">
                   Live Market Pulse
@@ -242,6 +244,7 @@ export function LandingPage() {
                   ))}
                 </div>
               )}
+              </div>
             </div>
           </div>
         </div>

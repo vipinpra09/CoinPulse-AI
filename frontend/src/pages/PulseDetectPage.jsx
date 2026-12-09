@@ -91,7 +91,7 @@ export function PulseDetectPage() {
         {meta && <FreshnessBadge meta={meta} />}
       </div>
 
-      <div className="flex flex-col gap-4 rounded-xl border border-[#27272A] bg-[#111114] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-[#2A2418] bg-[#121216] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-4">
           <label className="flex items-center gap-3 text-sm font-medium text-white">
             <span>Contamination ({Math.round(contamination * 100)}%):</span>
@@ -105,7 +105,7 @@ export function PulseDetectPage() {
                 setContamination(Number(e.target.value));
                 setOverrideData(null);
               }}
-              className="accent-blue-500"
+              className="accent-[#F59E0B]"
             />
           </label>
           <label className="inline-flex items-center gap-2 text-sm text-white cursor-pointer">
@@ -113,7 +113,7 @@ export function PulseDetectPage() {
               type="checkbox"
               checked={onlyFlagged}
               onChange={(e) => setOnlyFlagged(e.target.checked)}
-              className="rounded border-zinc-600 bg-[#18181B]"
+              className="rounded border-zinc-600 bg-[#18181B] accent-[#F59E0B]"
             />
             Show flagged anomalies only
           </label>
@@ -123,7 +123,7 @@ export function PulseDetectPage() {
           type="button"
           onClick={() => rerunMutation.mutate()}
           disabled={rerunMutation.isPending}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] px-4 py-2 text-xs font-bold text-[#09090B] hover:brightness-110 disabled:opacity-60"
         >
           <Play className="h-3.5 w-3.5" />
           {rerunMutation.isPending ? 'Running Model...' : 'Run Fresh Analysis'}
