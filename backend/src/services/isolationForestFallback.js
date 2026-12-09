@@ -287,7 +287,7 @@ export function detectAnomaliesInProcess(assets, contamination = 0.12) {
       totalAnalyzed: results.length,
       anomalyCount: targetCount,
       contamination,
-      model: 'IsolationForest(n_estimators=100, scaler=RobustScaler, runtime=nodejs-serverless)',
+      model: 'Isolation Forest · 100 Trees (RobustScaler)',
       methodologyNote:
         'Isolation Forest identifies cross-sectional statistical outliers across price movement, trading volume, and volume-to-market-cap ratio. Feature explanations use z-score deviations from the peer group mean. Outliers do not predict future price direction.',
       generatedAt: nowIso,

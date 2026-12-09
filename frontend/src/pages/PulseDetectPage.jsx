@@ -145,21 +145,28 @@ export function PulseDetectPage() {
 
       {summary && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
-            <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Assets Analyzed</p>
+          <div className="rounded-xl border border-[#2A2418] bg-[#121216] p-4">
+            <p className="text-xs font-semibold uppercase text-zinc-400">Assets Analyzed</p>
             <p className="mt-1 font-financial text-2xl font-bold text-white">
               {summary.totalAnalyzed}
             </p>
           </div>
-          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
-            <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Outliers Flagged</p>
+          <div className="rounded-xl border border-[#2A2418] bg-[#121216] p-4">
+            <p className="text-xs font-semibold uppercase text-zinc-400">Outliers Flagged</p>
             <p className="mt-1 font-financial text-2xl font-bold text-red-400">
               {summary.anomalyCount}
             </p>
           </div>
-          <div className="rounded-xl border border-[#27272A] bg-[#111114] p-4">
-            <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Model Configuration</p>
-            <p className="mt-1 font-mono text-xs font-semibold text-white">{summary.model}</p>
+          <div className="rounded-xl border border-[#2A2418] bg-[#121216] p-4">
+            <p className="text-xs font-semibold uppercase text-zinc-400">Model Configuration</p>
+            <p className="mt-1.5 font-heading text-sm font-bold text-[#FBBF24]">
+              {summary.model?.includes('150')
+                ? 'Isolation Forest · 150 Trees'
+                : 'Isolation Forest · 100 Trees'}
+            </p>
+            <p className="mt-0.5 text-xs text-zinc-400">
+              RobustScaler · 6 cross-market features
+            </p>
           </div>
         </div>
       )}
