@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { env } from '../config/env.js';
 import { marketCache } from '../utils/cache.js';
 import { logger } from '../utils/logger.js';
+import { detectAnomaliesInProcess } from './isolationForestFallback.js';
 
 const mlClient = axios.create({
   baseURL: env.ML_SERVICE_URL.replace(/\/+$/, ''),
@@ -57,6 +58,16 @@ export async function analyzeAnomalies(assets, options = {}) {
     };
   }
 
+  if (process.env.VERCEL === '1' && !process.env.ML_SERVICE_URL) {
+    const inProcess = detectAnomaliesInProcess(assets, contamination);
+    marketCache.set(cacheKey, inProcess, 90_000);
+    return {
+      ...inProcess,
+      available: true,
+      cached: false,
+    };
+  }
+
   try {
     const payload = {
       contamination,
@@ -103,24 +114,27 @@ export async function analyzeAnomalies(assets, options = {}) {
       };
     }
 
+    const inProcess = detectAnomaliesInProcess(assets, contamination);
+    marketCache.set(cacheKey, inProcess, 90_000);
     return {
-      results: [],
-      summary: {
-        totalAnalyzed: 0,
-        anomalyCount: 0,
-        contamination,
-        model: 'IsolationForest (unavailable)',
-        methodologyNote: 'ML anomaly detection service is currently unavailable.',
-        generatedAt: new Date().toISOString(),
-      },
-      available: false,
+      ...inProcess,
+      available: true,
       cached: false,
-      warning: 'PulseDetect ML microservice is currently unavailable. Market data remains live.',
     };
   }
 }
 
 export async function checkMlHealth() {
+  if (process.env.VERCEL === '1' && !process.env.ML_SERVICE_URL) {
+    const inProcess = detectAnomaliesInProcess(assets, contamination);
+    marketCache.set(cacheKey, inProcess, 90_000);
+    return {
+      ...inProcess,
+      available: true,
+      cached: false,
+    };
+  }
+
   try {
     const response = await mlClient.get('/health', { timeout: 3000 });
     return { status: 'ok', details: response.data };

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createApp } from '../src/app.js';
 import { normalizeListing } from '../src/services/cmcService.js';
+import { detectAnomaliesInProcess } from '../src/services/isolationForestFallback.js';
 import { MemoryCache } from '../src/utils/cache.js';
 import { cmcGlobalMetricsResponseSchema, cmcListingsResponseSchema } from '../src/validators/cmcSchemas.js';
 import { aiResearchBodySchema, listingsQuerySchema } from '../src/validators/requestSchemas.js';
@@ -70,6 +71,34 @@ describe('Request validators & MemoryCache', () => {
     const cache = new MemoryCache(50);
     cache.set('k', { ok: true }, 50);
     assert.equal(cache.get('k').isFresh, true);
+  });
+
+  it('detects injected extreme outlier via in-process Isolation Forest', () => {
+    const assets = Array.from({ length: 12 }, (_, i) => ({
+      symbol: `COIN${i}`,
+      name: `Coin ${i}`,
+      price: 10 + i,
+      marketCap: 1e9,
+      volume24h: 5e7,
+      percentChange24h: 0.5 * (i % 3),
+      percentChange7d: 2,
+      volumeChange24h: 5,
+    }));
+    assets.push({
+      symbol: 'SPIKE',
+      name: 'Spike Token',
+      price: 2.5,
+      marketCap: 1e8,
+      volume24h: 9.5e7,
+      percentChange24h: 85,
+      percentChange7d: null,
+      volumeChange24h: 420,
+    });
+    const out = detectAnomaliesInProcess(assets, 0.15);
+    assert.equal(out.summary.totalAnalyzed, 13);
+    const spike = out.results.find((r) => r.symbol === 'SPIKE');
+    assert.equal(spike.isAnomaly, true);
+    assert.ok(spike.unusualFeatures.length >= 1);
   });
 });
 
